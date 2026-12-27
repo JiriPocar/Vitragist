@@ -1,0 +1,3625 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vitragist</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <style>
+      :root {
+        --bg: #242733;
+        --viewBg: #1e1f22;
+        --panel: #1e2025;
+        --cardBg: #27292d;
+        --line: #595959;
+        --text: #e9e7e3;
+        --muted: #a3a19c;
+        --font: 'Trebuchet MS', sans-serif;
+        --titleFont: 'Segoe UI', sans-serif;
+        --fontSize: 15px;
+        --btnBg: #ffa66b;
+        --btnText: #000000;
+        --panel2: #3c434e;
+        --randomBg: #55575c;
+        --randomText: #ffffff;
+        --btnWeight: 800;
+        --btnPad: 9px;
+        --radius: 18px;
+        --border: 1px;
+        --ctlGap: 11px;
+        --panelW: 320px;
+        --accent: #ff8c1a;
+        --tabActive: #ff8c1a;
+        --slider: #1a60bc;
+        --titleColor: #e9e7e3;
+        --titleSize: 102px;
+        --titleSpacing: 1px;
+        --titleCase: uppercase;
+        --logoSize: 160px;
+        --cardGap: 20px;
+        --newWorkW: 640px;
+        --frameColor: #ff8c1a;
+        --frameW: 2px;
+        --dotOff: #d92d20;
+        --dotOn: #1a9e4b;
+        --dotSize: 12px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font: var(--fontSize)/1.45 var(--font);
+        overflow: hidden;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        background: var(--panel2);
+        border: var(--border) solid var(--line);
+        border-radius: var(--radius);
+        padding: 7px 12px;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled),
+      select:hover {
+        border-color: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      .card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .primary {
+        background: var(--btnBg);
+        color: var(--btnText);
+        border-color: var(--btnBg);
+        font-weight: var(--btnWeight);
+        font-size: 1.1em;
+        padding: var(--btnPad);
+        width: 100%;
+      }
+      .primary:hover:not(:disabled) {
+        filter: brightness(1.12);
+      }
+      h1,
+      h2 {
+        font-family: var(--titleFont);
+        font-weight: normal;
+        margin: 0;
+      }
+      .hidden {
+        display: none !important;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--slider);
+        margin: 2px 0;
+      }
+      input[type='color'] {
+        width: 46px;
+        height: 28px;
+        padding: 0;
+        border: var(--border) solid var(--line);
+        background: none;
+        border-radius: 4px;
+      }
+
+      #home {
+        height: 100%;
+        overflow: auto;
+        padding: 40px 6vw 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      #home > * {
+        flex-shrink: 0;
+      }
+      #methods {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--cardGap);
+        margin: 28px 0 0;
+        width: 100%;
+        max-width: 1180px;
+      }
+      #methods .method {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+        background: var(--cardBg);
+        border: var(--border) solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+        cursor: pointer;
+      }
+      #methods .method:hover {
+        border-color: var(--accent);
+      }
+      #methods .method:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      #methods ul {
+        margin: 14px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+      #methods li {
+        margin-top: 4px;
+      }
+      #methods span {
+        display: block;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      @media (max-width: 700px) {
+        #methods {
+          grid-template-columns: 1fr;
+        }
+        #brand {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+      #intro {
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 64px;
+      }
+      .rule {
+        width: min(1240px, 84%);
+        margin: 0;
+        border: 0;
+        border-top: max(1px, var(--border)) solid var(--line);
+      }
+      #newWork + .rule {
+        margin-top: 36px;
+      }
+      #brand {
+        margin-bottom: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 16px 22px;
+        width: 94vw;
+        max-width: 1500px;
+      }
+      #heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: last baseline;
+        justify-content: center;
+        gap: 12px 22px;
+      }
+      #logo {
+        height: var(--logoSize);
+        width: auto;
+        object-fit: contain;
+        flex: none;
+      }
+      #brand h1 {
+        font-size: min(calc(var(--titleSize) * 1.25), max(var(--titleSize), calc(16.6vw - 112px)));
+        line-height: 1;
+        letter-spacing: var(--titleSpacing);
+        text-transform: var(--titleCase);
+        color: var(--titleColor);
+      }
+      #brand ul {
+        color: var(--muted);
+        margin: 0;
+        padding-left: 22px;
+        font-size: 1.15em;
+        text-align: left;
+      }
+      #newWork {
+        max-width: var(--newWorkW);
+        margin-top: 32px;
+      }
+      #gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 12px;
+      }
+      #history {
+        padding-left: max(0px, calc(108px - 6vw));
+      }
+      .card {
+        width: 250px;
+        text-align: left;
+        background: var(--cardBg);
+        border: var(--border) solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .card:hover {
+        border-color: var(--accent);
+      }
+      .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: contain;
+        background: #141416;
+        display: block;
+      }
+      .card div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+      .card small {
+        color: var(--muted);
+      }
+
+      #editor {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) var(--panelW);
+        grid-template-rows: auto minmax(0, 1fr);
+        height: 100%;
+      }
+      #toolbar {
+        grid-column: 1/3;
+        grid-row: 1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 14px 0;
+      }
+      #back {
+        width: auto;
+        padding: var(--btnPad) 28px;
+        margin-right: 14px;
+      }
+      #peek {
+        touch-action: none;
+        user-select: none;
+      }
+      #panel .bottom .row select {
+        flex: 1;
+        min-width: 0;
+      }
+      #peekLayer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #out.holes {
+        background: repeating-conic-gradient(#9a9a9a 0 25%, #d4d4d4 0 50%) 0 0/18px 18px;
+      }
+      #lang {
+        position: fixed;
+        left: 56px;
+        bottom: 14px;
+        z-index: 5;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 0.85em;
+        font-weight: 700;
+      }
+      #help {
+        position: fixed;
+        left: 14px;
+        bottom: 14px;
+        z-index: 5;
+      }
+      #help > button {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 50%;
+        font-weight: 700;
+        font-size: 1.15em;
+        cursor: help;
+      }
+      #help > div {
+        display: none;
+        position: absolute;
+        left: 0;
+        bottom: 34px;
+        width: max-content;
+        max-width: min(380px, 90vw);
+        padding: 14px 16px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      #help:hover > div,
+      #help:focus-within > div {
+        display: block;
+      }
+      #help dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 14px;
+        margin: 0;
+      }
+      #help dt {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      #help dd {
+        margin: 0;
+        color: var(--muted);
+      }
+      #stageL {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      #stageR {
+        grid-column: 2;
+        grid-row: 2;
+      }
+      #panel {
+        grid-column: 3;
+        grid-row: 1/3;
+      }
+      #editor.solo #stageL {
+        display: none;
+      }
+      #editor.solo #stageR {
+        grid-column: 1/3;
+      }
+      .stage {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 14px;
+        gap: 10px;
+      }
+      #editor {
+        background: var(--viewBg);
+      }
+      .stage h2 {
+        font-size: 1.15em;
+        color: var(--muted);
+      }
+      .view {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .frame {
+        position: absolute;
+        border-radius: 4px;
+        border: var(--frameW) solid transparent;
+        line-height: 0;
+      }
+      .frame.lit {
+        border-color: color-mix(in srgb, var(--frameColor) 55%, transparent);
+      }
+      .frame canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #hover {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #out {
+        touch-action: none;
+      }
+      .empty.pick {
+        cursor: pointer;
+      }
+      .empty.pick:hover,
+      .empty.pick:focus-visible {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .empty {
+        color: var(--muted);
+        text-align: center;
+        border: 2px dashed var(--line);
+        border-radius: var(--radius);
+        padding: 40px 26px;
+      }
+      .drag .view {
+        outline: 2px dashed var(--accent);
+      }
+      #panel {
+        background: var(--panel);
+        border-left: var(--border) solid var(--line);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .pSec {
+        padding: 12px 14px;
+        border-bottom: var(--border) solid var(--line);
+      }
+      #randomize {
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+        background: var(--randomBg);
+        color: var(--randomText);
+        font-weight: var(--btnWeight);
+      }
+      .pSec.bottom {
+        border-bottom: 0;
+        border-top: var(--border) solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .row > * {
+        flex: 1;
+      }
+      #tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: var(--border) solid var(--line);
+      }
+      #tabs button {
+        border: 0;
+        border-radius: 0;
+        background: none;
+        padding: 9px 2px;
+        border-bottom: 3px solid transparent;
+        color: var(--muted);
+      }
+      #tabs button.on {
+        color: var(--text);
+        border-bottom-color: var(--tabActive);
+      }
+      #tabBody {
+        flex: 1;
+        overflow: auto;
+        padding: 6px 14px 20px;
+      }
+      .ctl {
+        margin-top: var(--ctlGap);
+      }
+      .ctl label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .ctl output {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .ctl select {
+        width: 100%;
+        margin-top: 4px;
+      }
+      .group {
+        margin-top: 20px;
+        font-family: var(--titleFont);
+        font-size: 1.1em;
+        border-bottom: var(--border) solid var(--line);
+        padding-bottom: 3px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 0.9em;
+        margin-top: 8px;
+      }
+      #apply.dirty {
+        outline: 2px solid var(--text);
+        outline-offset: 2px;
+      }
+
+      #cropModal {
+        position: fixed;
+        inset: 0;
+        background: #000d;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        z-index: 10;
+        padding: 20px;
+      }
+      #cropCanvas {
+        touch-action: none;
+        max-width: 100%;
+        cursor: crosshair;
+      }
+      #cropModal .row > * {
+        flex: none;
+      }
+      #cropModal .primary {
+        width: auto;
+      }
+      #busy {
+        position: fixed;
+        inset: 0;
+        background: #0009;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+        font-size: 1.3em;
+      }
+      #busy span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        padding: 0 20px;
+        opacity: 0;
+        will-change: opacity;
+        animation: msg 15s linear infinite;
+      }
+      #busy span:nth-child(2) {
+        animation-delay: 3s;
+      }
+      #busy span:nth-child(3) {
+        animation-delay: 6s;
+      }
+      #busy span:nth-child(4) {
+        animation-delay: 9s;
+      }
+      #busy span:nth-child(5) {
+        animation-delay: 12s;
+      }
+      @keyframes msg {
+        0%,
+        19.9% {
+          opacity: 1;
+        }
+        20%,
+        100% {
+          opacity: 0;
+        }
+      }
+      #save {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      #dot {
+        flex: none;
+        width: var(--dotSize);
+        height: var(--dotSize);
+        border-radius: 50%;
+        background: var(--dotOff);
+      }
+      #dot.saved {
+        background: var(--dotOn);
+      }
+      #save:disabled #dot {
+        display: none;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        background: var(--panel2);
+        border: 1px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 10px 18px;
+        z-index: 30;
+        max-width: 90vw;
+      }
+      @media (max-width: 900px) {
+        body {
+          overflow: auto;
+        }
+        #editor {
+          grid-template-columns: 1fr;
+          grid-template-rows: none;
+          height: auto;
+        }
+        #editor > *,
+        #editor.solo #stageR {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .stage {
+          height: 65vh;
+        }
+        #tabBody {
+          max-height: 70vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="home">
+      <div id="intro">
+        <header id="brand">
+          <img id="logo" alt="" />
+          <div id="heading">
+            <h1>Vitragist</h1>
+            <ul>
+              <li>Zavítejte do estetiky vitráží.</li>
+              <li>Staňte se středověkým uměleckým sklenářem.</li>
+              <li>Obohaťte svoje fotky.</li>
+            </ul>
+          </div>
+        </header>
+        <hr class="rule" />
+        <div id="methods">
+          <a class="method" href="https://en.wikipedia.org/wiki/Voronoi_diagram" target="_blank" rel="noopener"
+            ><h2>Voronoiovy oblasti</h2>
+            <span>Drobná, přirozená sklíčka.</span>
+            <ul>
+              <li>Obraz se rozpadne na malé mnohoúhelníky</li>
+              <li>Rovné hrany, podobně velké kusy</li>
+              <li>Univerzální volba pro většinu fotek</li>
+            </ul></a
+          >
+          <a class="method" href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank" rel="noopener"
+            ><h2>Oblasti podle barev</h2>
+            <span>Kusy kopírují tvary a barvy fotky.</span>
+            <ul>
+              <li>Spojuje sousední plochy podobné barvy</li>
+              <li>Nepravidelné, zvlněné hrany</li>
+              <li>Nejlepší s 300 až 500 sklíčky</li>
+            </ul></a
+          >
+          <a class="method" href="https://en.wikipedia.org/wiki/Delaunay_triangulation" target="_blank" rel="noopener"
+            ><h2>Trojúhelníky (Delaunay)</h2>
+            <span>Ostrý, geometrický vzhled.</span>
+            <ul>
+              <li>Celý obraz je složený z trojúhelníků</li>
+              <li>Jejich rohy sledují obrysy na fotce</li>
+              <li>Hodí se pro moderní, výrazný styl</li>
+            </ul></a
+          >
+        </div>
+        <button class="primary" id="newWork">Nové dílo</button>
+        <hr class="rule" />
+      </div>
+      <section id="history">
+        <h2>Moje díla</h2>
+        <div id="gallery"></div>
+      </section>
+    </main>
+
+    <main id="editor" class="hidden">
+      <div id="toolbar">
+        <button id="back" class="primary">Moje díla</button
+        ><button id="toggleOrig" class="hidden">Skrýt originál</button
+        ><button id="peek" class="hidden" title="Držte tlačítko nebo mezerník">Překrýt originálem</button>
+      </div>
+      <section class="stage" id="stageL">
+        <div class="view">
+          <div class="empty pick" id="emptyL" role="button" tabindex="0">Nahrajte výchozí fotku</div>
+          <div class="frame hidden" id="frameL"><canvas id="orig"></canvas></div>
+        </div>
+      </section>
+      <section class="stage" id="stageR">
+        <div class="view">
+          <div class="empty pick" id="emptyR" role="button" tabindex="0">Tady bude vaše dílo</div>
+          <div class="frame hidden" id="frameR">
+            <canvas id="out"></canvas><canvas id="hover" width="1" height="1"></canvas
+            ><canvas id="peekLayer" class="hidden"></canvas>
+          </div>
+        </div>
+      </section>
+      <aside id="panel">
+        <div class="pSec"><button class="primary" id="upload">Nahrát fotku</button></div>
+        <nav id="tabs"></nav>
+        <div id="tabBody"></div>
+        <div class="pSec" id="geomActions">
+          <button id="randomize" disabled>Zcela náhodně</button
+          ><button class="primary" id="apply" disabled>APLIKOVAT</button>
+        </div>
+        <div class="pSec bottom">
+          <label class="row"
+            ><span style="flex: none">Kvalita náhledu</span>
+            <select id="quality">
+              <option value="1200">Rychlá (1200 px)</option>
+              <option value="1920">Jemná (1920 px)</option>
+              <option value="2560">Velmi jemná (2560 px)</option>
+              <option value="3840">Nejvyšší (3840 px)</option>
+            </select></label
+          >
+          <label class="row"
+            ><span style="flex: none">Formát</span>
+            <select id="format">
+              <option value="png">PNG</option>
+              <option value="svg">SVG</option>
+            </select></label
+          >
+          <label class="row" id="resRow"
+            ><span style="flex: none">Delší strana</span>
+            <select id="res">
+              <option value="1080">1080 px</option>
+              <option value="2048" selected>2048 px</option>
+              <option value="3000">3000 px</option>
+              <option value="4096">4096 px</option>
+              <option value="6000">6000 px (tisk)</option>
+            </select></label
+          >
+          <div class="row">
+            <button class="primary" id="save" disabled><span id="dot" role="img"></span>Uložit</button
+            ><button class="primary" id="download" disabled>Stáhnout</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="cropModal" class="hidden">
+      <div>Vyberte výřez, se kterým chcete pracovat</div>
+      <canvas id="cropCanvas"></canvas>
+      <div class="row">
+        <select id="aspect" aria-label="Poměr stran">
+          <option value="0">Volný poměr</option>
+          <option value="1">1 : 1</option>
+          <option value="0.6667">2 : 3 (vysoké okno)</option>
+          <option value="0.75">3 : 4</option>
+          <option value="1.3333">4 : 3</option>
+          <option value="1.7778">16 : 9</option>
+        </select>
+        <button id="rotate">Otočit</button>
+        <button id="cropAll">Celá fotka</button>
+        <button id="cropCancel">Zrušit</button>
+        <button class="primary" id="cropOk">Oříznout</button>
+      </div>
+    </div>
+    <div id="busy" class="hidden" role="status"><span></span><span></span><span></span><span></span><span></span></div>
+    <div id="toast" class="hidden" role="status"></div>
+    <input type="file" id="file" accept="image/*" class="hidden" />
+
+    <button id="lang"></button>
+    <div id="help">
+      <button aria-label="Klávesové zkratky">?</button>
+      <div role="tooltip">
+        <dl>
+          <dt>Ctrl + Z</dt>
+          <dd>Krok zpět</dd>
+          <dt>Ctrl + S</dt>
+          <dd>Uložit</dd>
+          <dt>Enter</dt>
+          <dd>APLIKOVAT, v ořezu potvrdit výřez</dd>
+          <dt>O</dt>
+          <dd>Skrýt nebo zobrazit originál</dd>
+          <dt>Mezerník</dt>
+          <dd>Držet: překrýt vitráž originálem (když je originál skrytý)</dd>
+        </dl>
+      </div>
+    </div>
+    <script>
+      'use strict';
+      const $ = id => document.getElementById(id);
+
+      const EN = {
+        'Zavítejte do estetiky vitráží.': 'Step into the beauty of stained glass.',
+        'Staňte se středověkým uměleckým sklenářem.': 'Become a medieval master glazier.',
+        'Obohaťte svoje fotky.': 'Enrich your photos.',
+        'Voronoiovy oblasti': 'Voronoi cells',
+        'Drobná, přirozená sklíčka.': 'Small, natural glass pieces.',
+        'Obraz se rozpadne na malé mnohoúhelníky': 'The picture breaks into small polygons',
+        'Rovné hrany, podobně velké kusy': 'Straight edges, pieces of similar size',
+        'Univerzální volba pro většinu fotek': 'A good choice for most photos',
+        'Oblasti podle barev': 'Colour regions',
+        'Kusy kopírují tvary a barvy fotky.': 'Pieces follow the shapes and colours of the photo.',
+        'Spojuje sousední plochy podobné barvy': 'Joins neighbouring areas of similar colour',
+        'Nepravidelné, zvlněné hrany': 'Irregular, wavy edges',
+        'Nejlepší s 300 až 500 sklíčky': 'Works best with 300 to 500 pieces',
+        'Trojúhelníky (Delaunay)': 'Triangles (Delaunay)',
+        'Ostrý, geometrický vzhled.': 'A sharp, geometric look.',
+        'Celý obraz je složený z trojúhelníků': 'The whole picture is made of triangles',
+        'Jejich rohy sledují obrysy na fotce': 'Their corners follow the outlines in the photo',
+        'Hodí se pro moderní, výrazný styl': 'Suits a modern, bold style',
+        'Nové dílo': 'New artwork',
+        'Moje díla': 'My works',
+        'Skrýt originál': 'Hide original',
+        'Zobrazit originál': 'Show original',
+        'Překrýt originálem': 'Overlay original',
+        'Držte tlačítko nebo mezerník': 'Hold the button or the space bar',
+        'Nahrajte výchozí fotku': 'Upload a source photo',
+        'Tady bude vaše dílo': 'Your artwork will appear here',
+        'Nastavte sklíčka a stiskněte APLIKOVAT.': 'Set up the glass pieces and press APPLY.',
+        'Nahrát fotku': 'Upload photo',
+        'Zcela náhodně': 'Completely random',
+        APLIKOVAT: 'APPLY',
+        'Kvalita náhledu': 'Preview quality',
+        'Rychlá (1200 px)': 'Fast (1200 px)',
+        'Jemná (1920 px)': 'Fine (1920 px)',
+        'Velmi jemná (2560 px)': 'Very fine (2560 px)',
+        'Nejvyšší (3840 px)': 'Highest (3840 px)',
+        Formát: 'Format',
+        'Delší strana': 'Longer side',
+        '6000 px (tisk)': '6000 px (print)',
+        Uložit: 'Save',
+        Stáhnout: 'Download',
+        'Vyberte výřez, se kterým chcete pracovat': 'Choose the area you want to work with',
+        'Poměr stran': 'Aspect ratio',
+        'Volný poměr': 'Free ratio',
+        '2 : 3 (vysoké okno)': '2 : 3 (tall window)',
+        Otočit: 'Rotate',
+        'Celá fotka': 'Whole photo',
+        Zrušit: 'Cancel',
+        Oříznout: 'Crop',
+        'Klávesové zkratky': 'Keyboard shortcuts',
+        'Krok zpět': 'Undo',
+        'APLIKOVAT, v ořezu potvrdit výřez': 'Apply; confirm the area when cropping',
+        'Skrýt nebo zobrazit originál': 'Hide or show the original',
+        Mezerník: 'Space',
+        'Držet: překrýt vitráž originálem (když je originál skrytý)': 'Hold: overlay the original (while it is hidden)',
+        Sklíčka: 'Pieces',
+        Sklo: 'Glass',
+        Barvy: 'Colours',
+        Světlo: 'Light',
+        Okno: 'Window',
+        Ručně: 'Manual',
+        'Real-time změny': 'Real-time changes',
+        'Vrátit výchozí hodnoty': 'Reset to defaults',
+        Technika: 'Technique',
+        'Počet sklíček': 'Number of pieces',
+        'Jemnější sklíčka v detailech': 'Finer pieces in details',
+        'Přilnavost k obrysům': 'Stick to outlines',
+        'Velikost největších skel': 'Size of the largest pieces',
+        'Pravidelnost tvarů': 'Shape regularity',
+        'Tvar sklíček': 'Piece shape',
+        Přirozený: 'Natural',
+        'Hranatý (broušený)': 'Angular (cut)',
+        Blokový: 'Blocky',
+        Jas: 'Brightness',
+        Kontrast: 'Contrast',
+        Sytost: 'Saturation',
+        Odstín: 'Hue',
+        Teplota: 'Temperature',
+        'Rozdíly mezi sklíčky': 'Variation between pieces',
+        'Detaily původní fotky': 'Original photo detail',
+        'Struktura skla': 'Glass texture',
+        'Vypouklost sklíček': 'Piece bulge',
+        Olovo: 'Lead',
+        Tloušťka: 'Thickness',
+        Barva: 'Colour',
+        'Lesk olova': 'Lead shine',
+        Tvar: 'Shape',
+        Obdélník: 'Rectangle',
+        'Gotický lomený oblouk': 'Gothic pointed arch',
+        'Románský oblouk': 'Romanesque arch',
+        'Kruhová rozeta': 'Round rose window',
+        'Okraj kolem okna': 'Margin around the window',
+        'Vodorovné železné pruty': 'Horizontal iron bars',
+        'Světlo a stíny': 'Light and shadows',
+        'Síla slunce': 'Sun strength',
+        'Slunce vodorovně': 'Sun horizontal position',
+        'Slunce svisle': 'Sun vertical position',
+        'Záře skla': 'Glass glow',
+        'Stíny v rozích': 'Corner shadows',
+        Přebarvit: 'Recolour',
+        Rozdělit: 'Split',
+        Sloučit: 'Merge',
+        'Původní barva': 'Original colour',
+        Odstranit: 'Remove',
+        'Klikněte na sklíčko, nebo tažením obarvěte víc najednou.': 'Click a piece, or drag to colour several at once.',
+        'Kliknutím sklíčko rozříznete napříč v místě kliknutí.': 'Click a piece to cut it across at that point.',
+        'Táhněte z jednoho sklíčka přes sousední. Převezmou barvu prvního.':
+          'Drag from one piece across its neighbours. They take the colour of the first.',
+        'Klikněte nebo táhněte přes obarvená sklíčka.': 'Click or drag over recoloured pieces.',
+        'Klikněte nebo táhněte: sklíčko zmizí a zůstane průhledné (v náhledu šachovnice). Kliknutím na díru ho vrátíte.':
+          'Click or drag: the piece disappears and stays transparent (checkerboard in the preview). Click the hole to bring it back.',
+        'Nejdřív nahrajte fotku a v záložce Sklíčka stiskněte APLIKOVAT.':
+          'First upload a photo and press APPLY in the Pieces tab.',
+        'Barva štětce': 'Brush colour',
+        'Co odstranit': 'What to remove',
+        'Jedno sklíčko': 'A single piece',
+        'Souvislou plochu podobné barvy': 'A connected area of similar colour',
+        'Tolerance barvy': 'Colour tolerance',
+        Zpět: 'Undo',
+        'Zrušit vše': 'Clear all',
+        'Zrušit všechny ruční úpravy?': 'Clear all manual edits?',
+        'Nové rozvržení sklíček zruší ruční úpravy. Pokračovat?':
+          'A new layout of pieces will discard manual edits. Continue?',
+        'Vitrážista se ujímá zakázky...': 'The glazier takes on the commission...',
+        'Sklenáři řezají sklo...': 'The glass cutters are cutting glass...',
+        'Pacholci staví pro vitrážistu lešení...': 'The lads are putting up scaffolding for the glazier...',
+        'Farář se modlí, aby to vyšlo...': 'The parish priest is praying it works out...',
+        'Město dělá sbírku na vitráž...': 'The town is collecting money for the window...',
+        'Zpracování selhalo. Zkuste menší rozlišení nebo méně sklíček.':
+          'Processing failed. Try a lower resolution or fewer pieces.',
+        Neuloženo: 'Not saved',
+        Uloženo: 'Saved',
+        'Vyberte prosím obrázek (JPG, PNG, WEBP…).': 'Please choose an image (JPG, PNG, WEBP…).',
+        'Tento obrázek se nepodařilo otevřít. Zkuste JPG nebo PNG.':
+          'This image could not be opened. Try a JPG or PNG.',
+        'Prohlížeč neumožňuje trvalé ukládání. Historie vydrží jen do zavření stránky.':
+          'The browser does not allow permanent storage. History lasts only until the page is closed.',
+        'Historii se nepodařilo načíst.': 'The history could not be loaded.',
+        'Zatím tu nic není. Uložená díla (posledních pět) se objeví tady.':
+          'Nothing here yet. Your saved works (the last five) will appear here.',
+        'Uložená vitráž': 'Saved stained glass',
+        Smazat: 'Delete',
+        'Opravdu smazat toto dílo?': 'Really delete this work?',
+        'Dílo se nepodařilo otevřít.': 'The work could not be opened.',
+        'Dílo není uložené. Opravdu ho zahodit?': 'The work is not saved. Discard it?',
+        'Uloženo do Mých děl.': 'Saved to My works.',
+        'Uložení se nepovedlo.': 'Saving failed.',
+        'Uloženo do historie a staženo jako PNG.': 'Saved to history and downloaded as PNG.',
+        'Uloženo do historie a staženo jako SVG.': 'Saved to history and downloaded as SVG.',
+        'Stažení se nepovedlo. Zkuste menší rozlišení.': 'Download failed. Try a lower resolution.',
+      };
+
+      let lang = 'cs';
+
+      try {
+        if (localStorage.getItem('vitragist.lang') === 'en') lang = 'en';
+      } catch (e) {}
+
+      const T = s => {
+        const k = s.trim();
+        return lang === 'en' && Object.hasOwn(EN, k) ? s.replace(k, () => EN[k]) : s;
+      };
+
+      const ATTRS = ['title', 'aria-label', 'alt'];
+
+      function translateText(n) {
+        if (n.data !== n.shown) n.cs = n.data;
+        n.shown = T(n.cs);
+        if (n.data !== n.shown) n.data = n.shown;
+      }
+
+      function translateAttr(el, a) {
+        if (!el.hasAttribute(a)) return;
+        const m = el.tr || (el.tr = {}),
+          v = el.getAttribute(a);
+        if (!m[a] || v !== m[a].shown) m[a] = { cs: v };
+        m[a].shown = T(m[a].cs);
+        if (v !== m[a].shown) el.setAttribute(a, m[a].shown);
+      }
+
+      // Překlad čeština / angličtina
+      function translate(node) {
+        if (node.nodeType === 3) return translateText(node);
+        if (node.nodeType !== 1 || node.tagName === 'SCRIPT' || node.tagName === 'STYLE') return;
+        for (const a of ATTRS) translateAttr(node, a);
+        node.childNodes.forEach(translate);
+      }
+
+      new MutationObserver(list => {
+        for (const m of list) {
+          if (m.type === 'childList') m.addedNodes.forEach(translate);
+          else if (m.type === 'characterData') translateText(m.target);
+          else translateAttr(m.target, m.attributeName);
+        }
+      }).observe(document.body, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ATTRS,
+      });
+
+      const ask = window.confirm.bind(window);
+      window.confirm = m => ask(T(m));
+
+      const dateText = t =>
+        new Date(t).toLocaleString(lang === 'en' ? 'en-GB' : 'cs-CZ', { dateStyle: 'medium', timeStyle: 'short' });
+
+      function setLang(l) {
+        lang = l;
+        try {
+          localStorage.setItem('vitragist.lang', l);
+        } catch (e) {}
+        document.documentElement.lang = l;
+        const b = $('lang');
+        b.textContent = l === 'en' ? 'CZ' : 'EN';
+        b.title = b.ariaLabel = l === 'en' ? 'Přepnout do češtiny' : 'Switch to English';
+        translate(document.body);
+        for (const d of document.querySelectorAll('#gallery small')) d.textContent = dateText(+d.dataset.time);
+      }
+
+      $('lang').onclick = () => setLang(lang === 'en' ? 'cs' : 'en');
+      setLang(lang);
+
+      const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+      const cv = (w, h) => {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        return c;
+      };
+
+      function toast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => t.classList.add('hidden'), 4200);
+      }
+
+      // Pomocné funkce
+      function rng(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const GEOM = [
+        'Sklíčka',
+        [
+          'method',
+          'Technika',
+          [
+            ['voronoi', 'Voronoiovy oblasti'],
+            ['regions', 'Oblasti podle barev'],
+            ['delaunay', 'Trojúhelníky (Delaunay)'],
+          ],
+          'voronoi',
+        ],
+        ['count', 'Počet sklíček', 100, 4000, 50, 900],
+        ['detail', 'Jemnější sklíčka v detailech', 0, 100, 1, 60],
+        ['adhesion', 'Přilnavost k obrysům', 0, 100, 1, 35],
+        ['merge', 'Velikost největších skel', 0, 100, 1, 75],
+        ['regular', 'Pravidelnost tvarů', 0, 8, 1, 2],
+        [
+          'metric',
+          'Tvar sklíček',
+          [
+            ['e', 'Přirozený'],
+            ['m', 'Hranatý (broušený)'],
+            ['c', 'Blokový'],
+          ],
+          'e',
+        ],
+      ];
+
+      const LOOK = {
+        color: [
+          'Barvy',
+          ['bright', 'Jas', -60, 60, 1, 0],
+          ['contrast', 'Kontrast', -50, 80, 1, 12],
+          ['sat', 'Sytost', -100, 100, 1, 30],
+          ['hue', 'Odstín', -180, 180, 1, 0],
+          ['warm', 'Teplota', -50, 50, 1, 5],
+        ],
+        glass: [
+          'Sklo',
+          ['vary', 'Rozdíly mezi sklíčky', 0, 100, 1, 30],
+          ['paint', 'Detaily původní fotky', 0, 100, 1, 35],
+          ['texture', 'Struktura skla', 0, 100, 1, 45],
+          ['depth', 'Vypouklost sklíček', 0, 100, 1, 35],
+          'Olovo',
+          ['lead', 'Tloušťka', 0, 100, 1, 35],
+          ['leadColor', 'Barva', 'color', '#1a1714'],
+          ['relief', 'Lesk olova', 0, 100, 1, 35],
+        ],
+        win: [
+          'Okno',
+          [
+            'shape',
+            'Tvar',
+            [
+              ['rect', 'Obdélník'],
+              ['gothic', 'Gotický lomený oblouk'],
+              ['roman', 'Románský oblouk'],
+              ['rose', 'Kruhová rozeta'],
+            ],
+            'rect',
+          ],
+          ['frame', 'Okraj kolem okna', 0, 100, 1, 0],
+          ['bars', 'Vodorovné železné pruty', 0, 10, 1, 0],
+        ],
+        light: [
+          'Světlo a stíny',
+          ['light', 'Síla slunce', 0, 100, 1, 35],
+          ['lx', 'Slunce vodorovně', 0, 100, 1, 50],
+          ['ly', 'Slunce svisle', 0, 100, 1, 25],
+          ['glow', 'Záře skla', 0, 100, 1, 25],
+          ['vignette', 'Stíny v rozích', 0, 100, 1, 25],
+        ],
+      };
+
+      const defs = list => Object.fromEntries(list.filter(Array.isArray).map(c => [c[0], c[c.length - 1]]));
+
+      const geomDefaults = defs(GEOM),
+        lookDefaults = defs(Object.values(LOOK).flat());
+
+      const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+      let work = null;
+
+      let geom = { ...geomDefaults },
+        look = { ...lookDefaults },
+        tab = 'geom';
+
+      function scaled(src, long) {
+        const k = long / Math.max(src.width, src.height);
+        const c = cv(Math.max(1, Math.round(src.width * k)), Math.max(1, Math.round(src.height * k)));
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(src, 0, 0, c.width, c.height);
+        return c;
+      }
+
+      function blurred(src, r) {
+        const c = cv(src.width, src.height),
+          x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(src, 0, 0);
+        x.filter = `blur(${r}px)`;
+        x.drawImage(src, 0, 0);
+        return c;
+      }
+
+      const pixels = c => c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
+
+      function detailMap(c) {
+        const w = c.width,
+          h = c.height,
+          d = pixels(c),
+          l = new Float32Array(w * h),
+          e = new Float32Array(w * h);
+        for (let i = 0; i < w * h; i++) l[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+        for (let y = 1; y < h - 1; y++)
+          for (let x = 1; x < w - 1; x++) {
+            const i = y * w + x;
+            e[i] = Math.abs(l[i + 1] - l[i - 1]) + Math.abs(l[i + w] - l[i - w]);
+          }
+        const blur = (a, step, len, lines, lineStep) => {
+          const o = new Float32Array(a.length),
+            r = 4;
+          for (let j = 0; j < lines; j++)
+            for (let k = 0; k < len; k++) {
+              let s = 0,
+                n = 0;
+              for (let t = Math.max(0, k - r); t <= Math.min(len - 1, k + r); t++) {
+                s += a[j * lineStep + t * step];
+                n++;
+              }
+              o[j * lineStep + k * step] = s / n;
+            }
+          return o;
+        };
+        const b = blur(blur(e, 1, w, h, w), w, h, w, 1);
+        let max = 1;
+        for (const v of b) if (v > max) max = v;
+        for (let i = 0; i < b.length; i++) b[i] /= max;
+        return b;
+      }
+
+      // Voronoiovy oblasti
+      function assign(w, h, px, py, col, data, colorK, metric) {
+        const n = px.length,
+          g = Math.max(4, Math.sqrt((w * h) / n)),
+          gw = Math.ceil(w / g),
+          gh = Math.ceil(h / g);
+        const start = new Int32Array(gw * gh + 1),
+          cell = new Int32Array(n),
+          list = new Int32Array(n);
+        for (let i = 0; i < n; i++) {
+          cell[i] = Math.min(gh - 1, (py[i] / g) | 0) * gw + Math.min(gw - 1, (px[i] / g) | 0);
+          start[cell[i] + 1]++;
+        }
+        for (let i = 1; i < start.length; i++) start[i] += start[i - 1];
+        const at = start.slice();
+        for (let i = 0; i < n; i++) list[at[cell[i]]++] = i;
+        const lab = new Int32Array(w * h),
+          k = (colorK * g * g) / (255 * 255),
+          m = metric === 'm' ? 1 : metric === 'c' ? 2 : 0;
+        const maxR = Math.max(gw, gh);
+        for (let y = 0; y < h; y++) {
+          const cy = Math.min(gh - 1, (y / g) | 0);
+          for (let x = 0; x < w; x++) {
+            const cx = Math.min(gw - 1, (x / g) | 0),
+              p = (y * w + x) * 4;
+            let best = Infinity,
+              bi = 0;
+            for (let r = 0; r <= maxR; r++) {
+              for (let j = cy - r; j <= cy + r; j++) {
+                if (j < 0 || j >= gh) continue;
+                const edge = j === cy - r || j === cy + r,
+                  step = edge ? 1 : 2 * r;
+                for (let i = cx - r; i <= cx + r; i += step || 1) {
+                  if (i < 0 || i >= gw) continue;
+                  const q = j * gw + i;
+                  for (let t = start[q]; t < start[q + 1]; t++) {
+                    const s = list[t],
+                      dx = Math.abs(x - px[s]),
+                      dy = Math.abs(y - py[s]);
+                    let d =
+                      m === 0
+                        ? dx * dx + dy * dy
+                        : m === 1
+                          ? (dx + dy) * (dx + dy) * 0.7
+                          : Math.max(dx, dy) ** 2 * 1.25;
+                    if (k) {
+                      const a = data[p] - col[s * 3],
+                        b = data[p + 1] - col[s * 3 + 1],
+                        c = data[p + 2] - col[s * 3 + 2];
+                      d += (k * (2 * a * a + 4 * b * b + 3 * c * c)) / 3;
+                    }
+                    if (d < best) {
+                      best = d;
+                      bi = s;
+                    }
+                  }
+                }
+              }
+              if (best <= r * g * (r * g) * 0.7 || (r >= 5 && best < Infinity)) break;
+            }
+            lab[y * w + x] = bi;
+          }
+        }
+        return lab;
+      }
+
+      // Rozmístění sklíček
+      function buildSites(src, p, seed) {
+        const regions = p.method === 'regions',
+          tri = p.method === 'delaunay';
+        const c = scaled(src, regions ? 640 : 420),
+          w = c.width,
+          h = c.height,
+          data = regions ? pixels(blurred(c, 1.6)) : pixels(c),
+          det = detailMap(c),
+          R = rng(seed);
+        const n = regions ? Math.min(7000, p.count * 6) : tri ? Math.max(20, p.count >> 1) : p.count;
+        const dens = new Float32Array(w * h),
+          cum = new Float64Array(w * h);
+        let sum = 0;
+        for (let i = 0; i < w * h; i++) {
+          dens[i] = 1 + det[i] * p.detail * 0.12;
+          sum += dens[i];
+          cum[i] = sum;
+        }
+        const px = new Float32Array(n),
+          py = new Float32Array(n),
+          col = new Float32Array(n * 3);
+        for (let s = 0; s < n; s++) {
+          const t = ((s + R()) / n) * sum;
+          let lo = 0,
+            hi = w * h - 1;
+          while (lo < hi) {
+            const md = (lo + hi) >> 1;
+            if (cum[md] < t) lo = md + 1;
+            else hi = md;
+          }
+          px[s] = clamp((lo % w) + R(), 0, w - 0.01);
+          py[s] = clamp(((lo / w) | 0) + R() + (R() - 0.5) * Math.sqrt((w * h) / n), 0, h - 0.01);
+        }
+        const relax = (colorK, weighted, metric = tri || regions ? 'e' : p.metric) => {
+          const lab = assign(w, h, px, py, col, data, colorK, metric),
+            a = new Float64Array(n * 6);
+          for (let i = 0; i < w * h; i++) {
+            const s = lab[i] * 6,
+              q = weighted ? dens[i] : 1;
+            a[s] += ((i % w) + 0.5) * q;
+            a[s + 1] += (((i / w) | 0) + 0.5) * q;
+            a[s + 2] += q;
+            a[s + 3] += data[i * 4] * q;
+            a[s + 4] += data[i * 4 + 1] * q;
+            a[s + 5] += data[i * 4 + 2] * q;
+          }
+          for (let s = 0; s < n; s++) {
+            const m = a[s * 6 + 2];
+            if (!m) continue;
+            px[s] = a[s * 6] / m;
+            py[s] = a[s * 6 + 1] / m;
+            for (let k = 0; k < 3; k++) col[s * 3 + k] = a[s * 6 + 3 + k] / m;
+          }
+        };
+        for (let i = 0; i < p.regular; i++) relax(0, true);
+        relax(0, false);
+        if (tri) return delaunaySites(px, py, det, w, h, p.adhesion / 100);
+        const metric = regions ? 'e' : p.metric,
+          colorK = ((regions ? 12 + p.adhesion * 0.45 : p.adhesion) / 100) ** 2 * 40;
+        if (colorK) for (let i = 0; i < 4; i++) relax(colorK, false, metric);
+        const sites = { x: Array.from(px, v => v / w), y: Array.from(py, v => v / h), col, colorK, metric, count: n };
+        if (regions) {
+          sites.group = mergeRegions(
+            assign(w, h, px, py, col, data, colorK, metric),
+            data,
+            dens,
+            w,
+            h,
+            n,
+            p.count,
+            p.merge / 100,
+          );
+          sites.count = p.count;
+        }
+        return sites;
+      }
+
+      // Oblasti podle barev
+      function mergeRegions(lab, data, dens, w, h, n, target, big) {
+        const size = new Float64Array(n),
+          sum = new Float64Array(n * 3),
+          nb = Array.from({ length: n }, () => new Map()),
+          per = new Float64Array(n),
+          px = new Float64Array(n),
+          ver = new Int32Array(n),
+          parent = Int32Array.from({ length: n }, (_, i) => i);
+        for (let i = 0; i < w * h; i++) {
+          const a = lab[i],
+            q = dens[i];
+          size[a] += q;
+          px[a]++;
+          for (let k = 0; k < 3; k++) sum[a * 3 + k] += data[i * 4 + k] * q;
+          for (const j of [i % w < w - 1 ? i + 1 : -1, i + w < w * h ? i + w : -1])
+            if (j >= 0 && lab[j] !== a) {
+              const b = lab[j];
+              nb[a].set(b, (nb[a].get(b) || 0) + 1);
+              nb[b].set(a, (nb[b].get(a) || 0) + 1);
+              per[a]++;
+              per[b]++;
+            }
+        }
+        let total = 0,
+          alive = 0;
+        for (let i = 0; i < n; i++)
+          if (size[i]) {
+            total += size[i];
+            alive++;
+          }
+        const avg = total / target,
+          k = 260 * (1 - big) ** 2 + 6;
+        const cost = (a, b) => {
+          let d = 0;
+          for (let c = 0; c < 3; c++) d += (sum[a * 3 + c] / size[a] - sum[b * 3 + c] / size[b]) ** 2 * [2, 4, 3][c];
+          return (
+            (Math.sqrt(d / 9) + 3) * Math.sqrt(Math.min(size[a], size[b]) / avg) +
+            k * ((size[a] + size[b]) / avg / 3) ** 2 +
+            1.6 * ((per[a] + per[b] - 2 * nb[a].get(b)) ** 2 / (16 * (px[a] + px[b]))) ** 1.5
+          );
+        };
+        const heap = [];
+        const push = (a, b) => {
+          const e = [cost(a, b), a, b, ver[a], ver[b]];
+          let i = heap.length;
+          heap.push(e);
+          while (i) {
+            const up = (i - 1) >> 1;
+            if (heap[up][0] <= e[0]) break;
+            heap[i] = heap[up];
+            i = up;
+          }
+          heap[i] = e;
+        };
+        const pop = () => {
+          const top = heap[0],
+            e = heap.pop();
+          if (heap.length) {
+            let i = 0;
+            for (;;) {
+              let c = 2 * i + 1;
+              if (c >= heap.length) break;
+              if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++;
+              if (heap[c][0] >= e[0]) break;
+              heap[i] = heap[c];
+              i = c;
+            }
+            heap[i] = e;
+          }
+          return top;
+        };
+        for (let a = 0; a < n; a++) for (const b of nb[a].keys()) if (a < b) push(a, b);
+        while (alive > target && heap.length) {
+          const [, a, b, va, vb] = pop();
+          if (ver[a] !== va || ver[b] !== vb) continue;
+          parent[b] = a;
+          per[a] += per[b] - 2 * nb[a].get(b);
+          px[a] += px[b];
+          size[a] += size[b];
+          for (let c = 0; c < 3; c++) sum[a * 3 + c] += sum[b * 3 + c];
+          ver[a]++;
+          ver[b]++;
+          alive--;
+          for (const [c, len] of nb[b]) {
+            nb[c].delete(b);
+            if (c !== a) {
+              const sum2 = (nb[a].get(c) || 0) + len;
+              nb[a].set(c, sum2);
+              nb[c].set(a, sum2);
+            }
+          }
+          nb[a].delete(b);
+          for (const c of nb[a].keys()) push(a, c);
+        }
+        const root = i => {
+          while (parent[i] !== i) i = parent[i] = parent[parent[i]];
+          return i;
+        };
+        return Int32Array.from({ length: n }, (_, i) => root(i));
+      }
+
+      // Delaunayova triangulace
+      function triangulate(pts) {
+        const n = pts.length,
+          order = pts.map((_, i) => i).sort((a, b) => pts[a][0] - pts[b][0]);
+        const all = pts.concat([
+          [-1e5, -1e5],
+          [1e5, -1e5],
+          [0, 1e5],
+        ]);
+        const make = (a, b, c) => {
+          const [ax, ay] = all[a],
+            bx = all[b][0] - ax,
+            by = all[b][1] - ay,
+            cx = all[c][0] - ax,
+            cy = all[c][1] - ay,
+            D = 2 * (bx * cy - by * cx);
+          const ux = (cy * (bx * bx + by * by) - by * (cx * cx + cy * cy)) / D,
+            uy = (bx * (cx * cx + cy * cy) - cx * (bx * bx + by * by)) / D;
+          return { v: [a, b, c], x: ax + ux, y: ay + uy, r: ux * ux + uy * uy };
+        };
+        let open = [make(n, n + 1, n + 2)];
+        const done = [];
+        for (const i of order) {
+          const [x, y] = pts[i],
+            edges = new Map(),
+            keep = [];
+          for (const t of open) {
+            const dx = x - t.x,
+              dy = y - t.y;
+            if (dx > 0 && dx * dx > t.r) {
+              done.push(t);
+              continue;
+            }
+            if (dx * dx + dy * dy > t.r) {
+              keep.push(t);
+              continue;
+            }
+            for (let e = 0; e < 3; e++) {
+              const a = t.v[e],
+                b = t.v[(e + 1) % 3],
+                key = a < b ? a * 65536 + b : b * 65536 + a;
+              if (edges.has(key)) edges.delete(key);
+              else edges.set(key, [a, b]);
+            }
+          }
+          for (const [a, b] of edges.values()) keep.push(make(a, b, i));
+          open = keep;
+        }
+        return done
+          .concat(open)
+          .filter(t => t.v.every(v => v < n))
+          .map(t => t.v);
+      }
+
+      function delaunaySites(px, py, det, w, h, adhesion) {
+        const n = px.length,
+          step = Math.sqrt((w * h) / n),
+          rad = Math.round(step * 0.6 * adhesion),
+          seen = new Set(),
+          pts = [];
+        const add = (x, y) => {
+          const key = Math.round(x) + ',' + Math.round(y);
+          if (!seen.has(key)) {
+            seen.add(key);
+            pts.push([x, y]);
+          }
+        };
+        for (const x of [0, w]) for (const y of [0, h]) add(x, y);
+        for (let i = 1, m = Math.round(w / step); i < m; i++) {
+          add((i * w) / m, 0);
+          add((i * w) / m, h);
+        }
+        for (let i = 1, m = Math.round(h / step); i < m; i++) {
+          add(0, (i * h) / m);
+          add(w, (i * h) / m);
+        }
+        for (let s = 0; s < n; s++) {
+          let bx = px[s],
+            by = py[s],
+            best = 0.08;
+          for (let dy = -rad; dy <= rad; dy++)
+            for (let dx = -rad; dx <= rad; dx++) {
+              const x = Math.round(px[s]) + dx,
+                y = Math.round(py[s]) + dy;
+              if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) continue;
+              const q = det[y * w + x] * (1 - (0.4 * Math.hypot(dx, dy)) / (rad || 1));
+              if (q > best) {
+                best = q;
+                bx = x + ((x * 7) % 5) * 0.02;
+                by = y + ((y * 3) % 7) * 0.015;
+              }
+            }
+          add(bx, by);
+        }
+        const tris = triangulate(pts);
+        return { type: 'delaunay', x: pts.map(q => q[0] / w), y: pts.map(q => q[1] / h), tris, count: tris.length };
+      }
+
+      function rasterTriangles(s, w, h) {
+        const lab = new Int32Array(w * h).fill(-1);
+        s.tris.forEach((t, id) => {
+          const P = t.map(i => [s.x[i] * w, s.y[i] * h]).sort((a, b) => a[1] - b[1]);
+          const edge = (a, b, y) => a[0] + (b[0] - a[0]) * (b[1] === a[1] ? 0 : (y - a[1]) / (b[1] - a[1]));
+          for (let y = Math.max(0, Math.ceil(P[0][1] - 0.5)); y < h && y + 0.5 <= P[2][1]; y++) {
+            const c = y + 0.5,
+              a = edge(P[0], P[2], c),
+              b = c < P[1][1] ? edge(P[0], P[1], c) : edge(P[1], P[2], c);
+            for (let x = Math.max(0, Math.ceil(Math.min(a, b) - 0.5)); x < w && x + 0.5 <= Math.max(a, b); x++)
+              lab[y * w + x] = id;
+          }
+        });
+        for (let i = 0; i < w * h; i++) if (lab[i] < 0) lab[i] = i % w ? lab[i - 1] : i >= w ? lab[i - w] : 0;
+        return lab;
+      }
+
+      function smoothLabels(lab, w, h, r) {
+        const ring = [[0, 0]];
+        for (const q of [1, 0.5])
+          for (let i = 0; i < 8; i++)
+            ring.push([
+              Math.round(Math.cos((i * Math.PI) / 4) * r * q),
+              Math.round(Math.sin((i * Math.PI) / 4) * r * q),
+            ]);
+        const vals = new Int32Array(ring.length);
+        for (let pass = 0; pass < 3; pass++) {
+          const src = lab.slice();
+          for (let y = 0; y < h; y++)
+            for (let x = 0; x < w; x++) {
+              const s = src[y * w + x];
+              let same = true;
+              for (let k = 1; k < 9; k++) {
+                const X = clamp(x + ring[k][0], 0, w - 1),
+                  Y = clamp(y + ring[k][1], 0, h - 1);
+                if (src[Y * w + X] !== s) {
+                  same = false;
+                  break;
+                }
+              }
+              if (same) continue;
+              for (let k = 0; k < ring.length; k++)
+                vals[k] = src[clamp(y + ring[k][1], 0, h - 1) * w + clamp(x + ring[k][0], 0, w - 1)];
+              let best = s,
+                most = 0;
+              for (let k = 0; k < vals.length; k++) {
+                let seen = 0;
+                while (vals[seen] !== vals[k]) seen++;
+                if (seen < k) continue;
+                let n = 0;
+                for (let j = k; j < vals.length; j++) if (vals[j] === vals[k]) n++;
+                if (n > most) {
+                  most = n;
+                  best = vals[k];
+                }
+              }
+              lab[y * w + x] = best;
+            }
+        }
+        return lab;
+      }
+
+      // Sestavení sklíček v daném rozlišení
+      function buildCells(src, sites, w, h) {
+        const c = cv(w, h),
+          x = c.getContext('2d', { willReadFrequently: true });
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(src, 0, 0, w, h);
+        const data = x.getImageData(0, 0, w, h).data,
+          n = sites.count;
+        let raw;
+        if (sites.type === 'delaunay') raw = rasterTriangles(sites, w, h);
+        else {
+          const px = Float32Array.from(sites.x, v => v * w),
+            py = Float32Array.from(sites.y, v => v * h);
+          raw = assign(w, h, px, py, sites.col, data, sites.colorK, sites.metric);
+          if (sites.group) {
+            for (let i = 0; i < w * h; i++) raw[i] = sites.group[raw[i]];
+            raw = smoothLabels(raw, w, h, Math.max(2, Math.round(Math.max(w, h) / 170)));
+          }
+        }
+        const lab = new Int32Array(w * h).fill(-1),
+          stack = new Int32Array(w * h),
+          owner = [],
+          min = Math.max(6, ((w * h) / n) * (sites.type ? 0.04 : 0.12));
+        for (let i = 0; i < w * h; i++) {
+          if (lab[i] >= 0) continue;
+          const id = owner.length,
+            s = raw[i];
+          let top = 0,
+            len = 0;
+          const members = [i];
+          lab[i] = id;
+          stack[top++] = i;
+          while (top) {
+            const q = stack[--top],
+              qx = q % w;
+            len++;
+            for (const r of [qx > 0 ? q - 1 : -1, qx < w - 1 ? q + 1 : -1, q - w, q + w])
+              if (r >= 0 && r < w * h && lab[r] < 0 && raw[r] === s) {
+                lab[r] = id;
+                stack[top++] = r;
+                members.push(r);
+              }
+          }
+          const nb = i % w > 0 ? lab[i - 1] : i >= w ? lab[i - w] : -1;
+          if (len < min && nb >= 0 && nb !== id) {
+            for (const q of members) lab[q] = nb;
+          } else owner.push(s);
+        }
+        return { w, h, data, lab, owner };
+      }
+
+      const noise = (() => {
+        const N = 256,
+          R = rng(7),
+          g = Float32Array.from({ length: N * N }, () => R());
+        return (x, y) => {
+          const xi = Math.floor(x),
+            yi = Math.floor(y),
+            fx = x - xi,
+            fy = y - yi,
+            u = fx * fx * (3 - 2 * fx),
+            v = fy * fy * (3 - 2 * fy);
+          const a = xi & 255,
+            b = (xi + 1) & 255,
+            c = (yi & 255) * N,
+            d = ((yi + 1) & 255) * N;
+          return (g[c + a] * (1 - u) + g[c + b] * u) * (1 - v) + (g[d + a] * (1 - u) + g[d + b] * u) * v;
+        };
+      })();
+
+      const grain = new Map();
+
+      function grainFor(w, h) {
+        const key = w + 'x' + h;
+        if (grain.has(key)) return grain.get(key);
+        const a = [new Float32Array(w * h), new Float32Array(w * h)],
+          u = 900 / Math.max(w, h);
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++) {
+            const X = x * u,
+              Y = y * u,
+              i = y * w + x;
+            a[0][i] = noise(X / 14 + noise(X / 40, Y / 40) * 3, Y / 3.5) - 0.5;
+            a[1][i] = noise(X / 3, Y / 3) * 0.5 + noise(X / 11 + 31, Y / 11 + 17) - 0.75;
+          }
+        if (grain.size > 2) grain.delete(grain.keys().next().value);
+        grain.set(key, a);
+        return a;
+      }
+
+      function colorFn(p) {
+        const b = p.bright * 2,
+          c = 1 + p.contrast / 100,
+          s = 1 + p.sat / 100,
+          wm = p.warm * 0.8,
+          a = (p.hue * Math.PI) / 180,
+          C = Math.cos(a),
+          S = Math.sin(a);
+        return (r, g, bl) => {
+          let y = 0.299 * r + 0.587 * g + 0.114 * bl,
+            i = 0.596 * r - 0.274 * g - 0.322 * bl,
+            q = 0.211 * r - 0.523 * g + 0.312 * bl;
+          const i2 = (i * C - q * S) * s,
+            q2 = (i * S + q * C) * s;
+          y = (y - 128) * c + 128 + b;
+          return [
+            clamp(y + 0.956 * i2 + 0.621 * q2 + wm, 0, 255),
+            clamp(y - 0.272 * i2 - 0.647 * q2, 0, 255),
+            clamp(y - 1.106 * i2 + 1.703 * q2 - wm, 0, 255),
+          ];
+        };
+      }
+
+      function shapeD(shape, l, t, w, h) {
+        const r = l + w,
+          b = t + h,
+          m = l + w / 2;
+        if (shape === 'rose')
+          return `M${l} ${t + h / 2}A${w / 2} ${h / 2} 0 0 1 ${r} ${t + h / 2}A${w / 2} ${h / 2} 0 0 1 ${l} ${t + h / 2}Z`;
+        if (shape === 'gothic') {
+          const rise = Math.min(h * 0.42, w * 0.75),
+            y = t + rise;
+          return `M${l} ${b}L${l} ${y}C${l} ${y - rise * 0.55} ${l + w * 0.22} ${t + rise * 0.12} ${m} ${t}C${l + w * 0.78} ${t + rise * 0.12} ${r} ${y - rise * 0.55} ${r} ${y}L${r} ${b}Z`;
+        }
+        if (shape === 'roman') {
+          const ry = Math.min(w / 2, h * 0.5);
+          return `M${l} ${b}L${l} ${t + ry}A${w / 2} ${ry} 0 0 1 ${r} ${t + ry}L${r} ${b}Z`;
+        }
+        return `M${l} ${t}H${r}V${b}H${l}Z`;
+      }
+
+      const frameSize = (p, w, h) => (p.frame / 100) * Math.min(w, h) * 0.13;
+
+      // Barvy sklíček
+      function pieceColors(cells, p) {
+        const { mean, owner, over } = cells,
+          k = owner.length,
+          col = new Float32Array(k * 3),
+          ang = new Float32Array(k),
+          adj = colorFn(p);
+        for (let s = 0; s < k; s++) {
+          const R = rng(owner[s] * 97 + 13),
+            v = 1 + ((R() - 0.5) * p.vary) / 130,
+            tint = (R() - 0.5) * p.vary * 0.25;
+          if (over[s]) col.set(over[s], s * 3);
+          else {
+            const [r, g, b] = adj(mean[s * 3], mean[s * 3 + 1], mean[s * 3 + 2]);
+            col[s * 3] = r * v + tint;
+            col[s * 3 + 1] = g * v;
+            col[s * 3 + 2] = b * v - tint;
+          }
+          ang[s] = R();
+        }
+        return { col, ang };
+      }
+
+      function termsFor(cells, p, ang) {
+        const n = cells.w * cells.h,
+          T = cells.terms || (cells.terms = {});
+        if (p.paint && !T.paint) {
+          T.paint = new Float32Array(n);
+          fillTerms(cells, T.paint, null, ang);
+        }
+        if (p.texture && !T.tex) {
+          T.tex = new Float32Array(n);
+          fillTerms(cells, null, T.tex, ang);
+        }
+        return T;
+      }
+
+      function fillTerms(cells, paint, tex, ang, box) {
+        const { w, h, data, lab, mean } = cells,
+          [x0, y0, x1, y1] = box || [0, 0, w - 1, h - 1],
+          [n0, n1] = tex ? grainFor(w, h) : [null, null];
+        for (let y = y0; y <= y1; y++)
+          for (let i = y * w + x0, end = y * w + x1; i <= end; i++) {
+            const s = lab[i];
+            if (paint) {
+              const j = i * 4,
+                m = s * 3;
+              paint[i] = clamp(
+                ((data[j] - mean[m]) * 0.299 +
+                  (data[j + 1] - mean[m + 1]) * 0.587 +
+                  (data[j + 2] - mean[m + 2]) * 0.114) /
+                  200,
+                -0.6,
+                0.6,
+              );
+            }
+            if (tex) tex[i] = n0[i] * (ang[s] < 0.5 ? 0.55 : 0.25) + n1[i] * 0.35;
+          }
+      }
+
+      // Sklo, světlo a olovo
+      function shader(cells, p, col, ang, o) {
+        const { w, h, lab, dist, gone } = cells,
+          long = Math.max(w, h),
+          { paint: P, tex: T } = termsFor(cells, p, ang);
+        const half = (p.lead * long) / 28000,
+          depthR = long * 0.011,
+          [lr, lg, lb] = hexRgb(p.leadColor);
+        const lx = (p.lx / 100) * w,
+          ly = (p.ly / 100) * h,
+          light = p.light / 100,
+          paint = (p.paint / 100) * 1.3,
+          tex = p.texture / 100,
+          depth = p.depth / 100,
+          relief = p.relief / 100,
+          vig = p.vignette / 100;
+        const sunX = new Float64Array(w),
+          sunY = new Float64Array(h),
+          vigX = new Float64Array(w),
+          vigY = new Float64Array(h);
+        for (let x = 0; x < w; x++) {
+          const e = (x - lx) / long,
+            v = x / w - 0.5;
+          sunX[x] = light ? Math.exp(-e * e * 7) : 0;
+          vigX[x] = v * v;
+        }
+        for (let y = 0; y < h; y++) {
+          const e = (y - ly) / long,
+            v = y / h - 0.5;
+          sunY[y] = Math.exp(-e * e * 7);
+          vigY[y] = v * v;
+        }
+        return i => {
+          const x = i % w,
+            y = (i - x) / w,
+            s = lab[i],
+            j = i * 4,
+            d = dist[i];
+          let f = 1;
+          if (paint) f += P[i] * paint;
+          if (tex) f += T[i] * tex;
+          if (depth) {
+            const t = clamp((d - half) / depthR, 0, 1);
+            f += (t * (2 - t) - 0.75) * depth * 0.6;
+          }
+          const sun = sunX[x] * sunY[y];
+          f *= 1 + light * (sun * 0.85 - 0.2);
+          f *= 1 - vig * (vigX[x] + vigY[y]) * 1.5;
+          let r = col[s * 3] * f + sun * light * 40,
+            g = col[s * 3 + 1] * f + sun * light * 30,
+            b = col[s * 3 + 2] * f + sun * light * 12;
+          if (half && d < half + 0.5) {
+            const cover = clamp(half - d + 0.5, 0, 1),
+              t = clamp(d / half, 0, 1),
+              hi = relief * Math.max(0, 1 - Math.abs(t - 0.45) * 3) * 55 * (0.6 + sun);
+            r += (lr + hi - r) * cover;
+            g += (lg + hi - g) * cover;
+            b += (lb + hi - b) * cover;
+          }
+          o[j] = r;
+          o[j + 1] = g;
+          o[j + 2] = b;
+          o[j + 3] = gone && gone[s] ? 0 : 255;
+        };
+      }
+
+      function compose(cells, p, target) {
+        const { w, h } = cells,
+          long = Math.max(w, h),
+          { glass } = cells.cache;
+        if (target.width !== w || target.height !== h) {
+          target.width = w;
+          target.height = h;
+        }
+        const X = target.getContext('2d');
+        const F = frameSize(p, w, h);
+        X.fillStyle = theme.bg;
+        X.fillRect(0, 0, w, h);
+        const l = F,
+          t = F,
+          sw = w - 2 * F,
+          sh = h - 2 * F;
+        const shape = new Path2D(shapeD(p.shape, l, t, sw, sh));
+        X.save();
+        X.clip(shape);
+        X.drawImage(glass, l, t, sw, sh);
+        if (p.glow) {
+          const small = cells.cache.small || (cells.cache.small = cv(Math.ceil(w / 4), Math.ceil(h / 4))),
+            sx = small.getContext('2d');
+          sx.clearRect(0, 0, small.width, small.height);
+          sx.filter = `blur(${long / 500}px)`;
+          sx.drawImage(glass, 0, 0, small.width, small.height);
+          X.globalCompositeOperation = 'screen';
+          X.globalAlpha = p.glow / 160;
+          X.drawImage(small, l, t, sw, sh);
+          X.globalAlpha = 1;
+          X.globalCompositeOperation = 'source-over';
+        }
+        const holes = !!cells.gone && cells.gone.some(Boolean);
+        if (holes) {
+          const m = cv(glass.width, glass.height),
+            mx = m.getContext('2d');
+          mx.fillRect(0, 0, m.width, m.height);
+          mx.globalCompositeOperation = 'destination-out';
+          mx.drawImage(glass, 0, 0);
+          X.globalCompositeOperation = 'destination-out';
+          X.drawImage(m, l, t, sw, sh);
+          X.globalCompositeOperation = 'source-over';
+        }
+        target.classList.toggle('holes', holes);
+        X.fillStyle = p.leadColor;
+        for (let i = 1; i <= p.bars; i++) {
+          const by = t + (sh * i) / (p.bars + 1);
+          X.fillRect(l, by - long / 320, sw, long / 160);
+          X.fillStyle = 'rgba(255,255,255,.12)';
+          X.fillRect(l, by - long / 320, sw, long / 900);
+          X.fillStyle = p.leadColor;
+        }
+        X.restore();
+        if (F || p.shape !== 'rect') {
+          X.save();
+          X.strokeStyle = p.leadColor;
+          X.lineWidth = long / 90;
+          X.stroke(shape);
+          X.restore();
+        }
+      }
+
+      // Vykreslení vitráže
+      function render(cells, p, target) {
+        const { w, h } = cells,
+          { col, ang } = pieceColors(cells, p),
+          img = cells.cache ? cells.cache.img : new ImageData(w, h),
+          paint = shader(cells, p, col, ang, img.data);
+        for (let i = 0, n = w * h; i < n; i++) paint(i);
+        const glass = cells.cache ? cells.cache.glass : cv(w, h);
+        glass.getContext('2d').putImageData(img, 0, 0);
+        cells.cache = { img, glass, col, ang, small: cells.cache && cells.cache.small };
+        compose(cells, p, target);
+      }
+
+      function pieceIndex(cells) {
+        if (cells.index) return cells.index;
+        const { lab, owner } = cells,
+          start = new Int32Array(owner.length + 1),
+          list = new Int32Array(lab.length);
+        for (let i = 0; i < lab.length; i++) start[lab[i] + 1]++;
+        for (let s = 1; s < start.length; s++) start[s] += start[s - 1];
+        const at = start.slice();
+        for (let i = 0; i < lab.length; i++) list[at[lab[i]]++] = i;
+        return (cells.index = { start, list });
+      }
+
+      function recolor(cells, p, ids, target) {
+        if (!cells.cache) return render(cells, p, target);
+        const { w } = cells,
+          { img, glass } = cells.cache,
+          { col, ang } = pieceColors(cells, p),
+          { start, list } = pieceIndex(cells);
+        const paint = shader(cells, p, col, ang, img.data);
+        let x0 = w,
+          y0 = cells.h,
+          x1 = 0,
+          y1 = 0;
+        for (const s of ids)
+          for (let t = start[s]; t < start[s + 1]; t++) {
+            const i = list[t],
+              x = i % w,
+              y = (i - x) / w;
+            paint(i);
+            if (x < x0) x0 = x;
+            if (x > x1) x1 = x;
+            if (y < y0) y0 = y;
+            if (y > y1) y1 = y;
+          }
+        if (x1 >= x0) glass.getContext('2d').putImageData(img, 0, 0, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        compose(cells, p, target);
+      }
+
+      function repaintBox(cells, p, box, target) {
+        cells.index = null;
+        cells.draft = null;
+        const { w, h, lab } = cells,
+          M = Math.max(24, Math.ceil(Math.max(w, h) * 0.016));
+        const grown = (b, m) => [
+          Math.max(0, b[0] - m),
+          Math.max(0, b[1] - m),
+          Math.min(w - 1, b[2] + m),
+          Math.min(h - 1, b[3] + m),
+        ];
+        const R = grown(box, M),
+          S = grown(R, M),
+          sw = S[2] - S[0] + 1,
+          sh = S[3] - S[1] + 1,
+          part = new Int32Array(sw * sh);
+        for (let y = 0; y < sh; y++) part.set(lab.subarray((y + S[1]) * w + S[0], (y + S[1]) * w + S[0] + sw), y * sw);
+        const d = chamfer(part, sw, sh);
+        for (let y = R[1]; y <= R[3]; y++)
+          for (let x = R[0]; x <= R[2]; x++) cells.dist[y * w + x] = d[(y - S[1]) * sw + x - S[0]];
+        const { col, ang } = pieceColors(cells, p),
+          T = cells.terms;
+        if (T) fillTerms(cells, T.paint, T.tex, ang, R);
+        if (!cells.cache) return render(cells, p, target);
+        const { img, glass } = cells.cache,
+          paint = shader(cells, p, col, ang, img.data);
+        cells.cache.col = col;
+        cells.cache.ang = ang;
+        for (let y = R[1]; y <= R[3]; y++) for (let x = R[0]; x <= R[2]; x++) paint(y * w + x);
+        glass.getContext('2d').putImageData(img, 0, 0, R[0], R[1], R[2] - R[0] + 1, R[3] - R[1] + 1);
+        compose(cells, p, target);
+      }
+
+      // Vzdálenost od olova
+      function chamfer(lab, w, h) {
+        const dist = new Float32Array(w * h).fill(1e4);
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++) {
+            const i = y * w + x;
+            if (x < w - 1 && lab[i + 1] !== lab[i]) dist[i] = dist[i + 1] = 0.5;
+            if (y < h - 1 && lab[i + w] !== lab[i]) dist[i] = dist[i + w] = 0.5;
+          }
+        const pass = (y0, y1, x0, x1, d) => {
+          for (let y = y0; y !== y1; y += d)
+            for (let x = x0; x !== x1; x += d) {
+              const i = y * w + x;
+              let v = dist[i];
+              if (x - d >= 0 && x - d < w) v = Math.min(v, dist[i - d] + 1);
+              if (y - d >= 0 && y - d < h) {
+                const u = i - d * w;
+                v = Math.min(v, dist[u] + 1);
+                if (x > 0) v = Math.min(v, dist[u - 1] + 1.414);
+                if (x < w - 1) v = Math.min(v, dist[u + 1] + 1.414);
+              }
+              dist[i] = v;
+            }
+        };
+        pass(0, h, 0, w, 1);
+        pass(h - 1, -1, w - 1, -1, -1);
+        return dist;
+      }
+
+      function setMeans(c, ids) {
+        const { w, lab, data, owner } = c,
+          k = owner.length;
+        if (c.mean.length < k * 3) {
+          const m = new Float32Array(k * 3 + 300);
+          m.set(c.mean);
+          c.mean = m;
+        }
+        const want = new Uint8Array(k),
+          sum = new Float64Array(k * 4),
+          box = [w, c.h, -1, -1];
+        if (ids) for (const s of ids) want[s] = 1;
+        else want.fill(1);
+        for (let i = 0; i < lab.length; i++) {
+          const s = lab[i];
+          if (!want[s]) continue;
+          const q = s * 4;
+          sum[q] += data[i * 4];
+          sum[q + 1] += data[i * 4 + 1];
+          sum[q + 2] += data[i * 4 + 2];
+          sum[q + 3]++;
+          grow(box, i % w, (i / w) | 0);
+        }
+        for (let s = 0; s < k; s++)
+          if (want[s]) for (let j = 0; j < 3; j++) c.mean[s * 3 + j] = sum[s * 4 + j] / (sum[s * 4 + 3] || 1);
+        return box;
+      }
+
+      function grow(box, x, y) {
+        if (x < box[0]) box[0] = x;
+        if (y < box[1]) box[1] = y;
+        if (x > box[2]) box[2] = x;
+        if (y > box[3]) box[3] = y;
+      }
+
+      function finalize(c) {
+        c.mean = new Float32Array(c.owner.length * 3);
+        setMeans(c);
+        c.dist = chamfer(c.lab, c.w, c.h);
+        return c;
+      }
+
+      const pieceAt = (c, [u, v]) => c.lab[clamp((v * c.h) | 0, 0, c.h - 1) * c.w + clamp((u * c.w) | 0, 0, c.w - 1)];
+      const newRecord = c => ({ k: c.owner.length, pix: [], old: [], over: new Map(), gone: new Map() });
+      const reshapes = op => op.t === 'split' || op.t === 'merge';
+
+      // Ruční úpravy
+      function applyOp(c, op, pts, rec) {
+        const { w, lab, owner, over } = c;
+        const move = (i, to) => {
+          rec.pix.push(i);
+          rec.old.push(lab[i]);
+          lab[i] = to;
+        };
+        if (op.t === 'color') {
+          const value = op.color ? hexRgb(op.color) : undefined,
+            ids = new Set();
+          for (const pt of pts) {
+            const s = pieceAt(c, pt);
+            if (!rec.over.has(s)) rec.over.set(s, over[s]);
+            over[s] = value;
+            ids.add(s);
+          }
+          return ids;
+        }
+        if (op.t === 'remove') {
+          const ids = new Set();
+          for (const pt of pts) {
+            const s = pieceAt(c, pt);
+            if (!rec.gone.has(s)) rec.gone.set(s, c.gone[s]);
+            c.gone[s] = op.on;
+            ids.add(s);
+          }
+          return ids;
+        }
+        if (op.t === 'merge') {
+          const to = pieceAt(c, op.pts[0]),
+            from = new Set(pts.map(pt => pieceAt(c, pt)));
+          from.delete(to);
+          if (!from.size) return null;
+          for (let i = 0; i < lab.length; i++) if (from.has(lab[i])) move(i, to);
+          return new Set([to]);
+        }
+        const s = pieceAt(c, pts[0]),
+          px = [];
+        let mx = 0,
+          my = 0;
+        for (let i = 0; i < lab.length; i++)
+          if (lab[i] === s) {
+            px.push(i);
+            mx += i % w;
+            my += (i / w) | 0;
+          }
+        mx /= px.length;
+        my /= px.length;
+        let xx = 0,
+          xy = 0,
+          yy = 0;
+        for (const i of px) {
+          const dx = (i % w) - mx,
+            dy = ((i / w) | 0) - my;
+          xx += dx * dx;
+          xy += dx * dy;
+          yy += dy * dy;
+        }
+        const a = 0.5 * Math.atan2(2 * xy, xx - yy),
+          cx = pts[0][0] * w,
+          cy = pts[0][1] * c.h,
+          id = owner.length;
+        for (const i of px)
+          if (((i % w) + 0.5 - cx) * Math.cos(a) + (((i / w) | 0) + 0.5 - cy) * Math.sin(a) > 0) move(i, id);
+        if (!rec.pix.length) return null;
+        owner.push(owner[s] + 1000003);
+        over[id] = over[s];
+        c.gone[id] = c.gone[s];
+        return new Set([s, id]);
+      }
+
+      function undoOp(c, rec) {
+        const ids = new Set([...rec.over.keys(), ...rec.gone.keys()]);
+        for (let n = rec.pix.length - 1; n >= 0; n--) {
+          const i = rec.pix[n];
+          if (c.lab[i] < rec.k) ids.add(c.lab[i]);
+          ids.add(rec.old[n]);
+          c.lab[i] = rec.old[n];
+        }
+        c.owner.length = rec.k;
+        c.over.length = Math.min(c.over.length, rec.k);
+        for (const [s, v] of rec.over) c.over[s] = v;
+        c.gone.length = Math.min(c.gone.length, rec.k);
+        for (const [s, v] of rec.gone) c.gone[s] = v;
+        return ids;
+      }
+
+      function editCells(base, ops) {
+        const c = {
+          w: base.w,
+          h: base.h,
+          data: base.data,
+          lab: base.lab.slice(),
+          owner: base.owner.slice(),
+          over: [],
+          gone: [],
+        };
+        c.history = ops.map(op => {
+          const rec = newRecord(c);
+          applyOp(c, op, op.pts, rec);
+          return rec;
+        });
+        return finalize(c);
+      }
+
+      function simplify(pts, eps) {
+        if (pts.length < 3) return pts;
+        const keep = new Uint8Array(pts.length);
+        keep[0] = keep[pts.length - 1] = 1;
+        const st = [[0, pts.length - 1]];
+        while (st.length) {
+          const [a, b] = st.pop(),
+            [ax, ay] = pts[a],
+            dx = pts[b][0] - ax,
+            dy = pts[b][1] - ay,
+            len = Math.hypot(dx, dy);
+          let far = 0,
+            fi = 0;
+          for (let i = a + 1; i < b; i++) {
+            const d = len
+              ? Math.abs(dy * (pts[i][0] - ax) - dx * (pts[i][1] - ay)) / len
+              : Math.hypot(pts[i][0] - ax, pts[i][1] - ay);
+            if (d > far) {
+              far = d;
+              fi = i;
+            }
+          }
+          if (far > eps) {
+            keep[fi] = 1;
+            st.push([a, fi], [fi, b]);
+          }
+        }
+        return pts.filter((_, i) => keep[i]);
+      }
+
+      function traceChains({ w, h, lab }) {
+        const W = w + 1,
+          lb = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : lab[y * w + x]);
+        const adj = new Map(),
+          edges = [];
+        const add = (a, b, left, right) => {
+          const e = { a, b, left, right, used: false };
+          edges.push(e);
+          for (const n of [a, b]) (adj.get(n) || adj.set(n, []).get(n)).push(e);
+        };
+        for (let y = 0; y <= h; y++)
+          for (let x = 0; x <= w; x++) {
+            const n = y * W + x;
+            if (x < w && lb(x, y - 1) !== lb(x, y)) add(n, n + 1, lb(x, y - 1), lb(x, y));
+            if (y < h && lb(x, y) !== lb(x - 1, y)) add(n, n + W, lb(x, y), lb(x - 1, y));
+          }
+        const chains = [];
+        const walk = (start, e) => {
+          const nodes = [start];
+          let n = start,
+            left = e.a === start ? e.left : e.right,
+            right = e.a === start ? e.right : e.left;
+          while (e) {
+            e.used = true;
+            n = e.a === n ? e.b : e.a;
+            nodes.push(n);
+            const list = adj.get(n);
+            e = list.length === 2 ? list.find(q => !q.used) : null;
+          }
+          const pts = nodes.map(q => [q % W, (q / W) | 0]);
+          let out;
+          if (nodes[0] === nodes[nodes.length - 1]) {
+            const m = pts.length >> 1;
+            out = simplify(pts.slice(0, m + 1), 1.3).concat(simplify(pts.slice(m), 1.3).slice(1));
+          } else out = simplify(pts, 1.3);
+          chains.push({ pts: out, left, right });
+        };
+        for (const [n, list] of adj) if (list.length !== 2) for (const e of list) if (!e.used) walk(n, e);
+        for (const e of edges) if (!e.used) walk(e.a, e);
+        return chains;
+      }
+
+      // Export do SVG
+      function toSVG(cells, p) {
+        const { w, h, owner } = cells,
+          long = Math.max(w, h),
+          { col } = pieceColors(cells, p),
+          chains = traceChains(cells);
+        const per = owner.map(() => []);
+        for (const c of chains) {
+          if (c.left >= 0) per[c.left].push(c.pts);
+          if (c.right >= 0) per[c.right].push([...c.pts].reverse());
+        }
+        const hex = v =>
+          Math.round(clamp(v, 0, 255))
+            .toString(16)
+            .padStart(2, '0');
+        const path = pts => pts.map(q => q.join(' ')).join('L');
+        let pieces = '';
+        const gone = s => !!(cells.gone && cells.gone[s]);
+        let cut = '';
+        per.forEach((list, s) => {
+          if (!list.length) return;
+          const from = new Map();
+          for (const c of list) {
+            const k = c[0].join();
+            (from.get(k) || from.set(k, []).get(k)).push(c);
+          }
+          let d = '';
+          for (const first of list) {
+            if (first.used === s + 1) continue;
+            let c = first;
+            const loop = [...c];
+            c.used = s + 1;
+            while (loop[loop.length - 1].join() !== first[0].join()) {
+              c = (from.get(loop[loop.length - 1].join()) || []).find(q => q.used !== s + 1);
+              if (!c) break;
+              c.used = s + 1;
+              loop.push(...c.slice(1));
+            }
+            d += 'M' + path(loop) + 'Z';
+          }
+          if (gone(s)) {
+            cut += `<path fill-rule="evenodd" d="${d}"/>`;
+            return;
+          }
+          pieces += `<path fill="#${hex(col[s * 3])}${hex(col[s * 3 + 1])}${hex(col[s * 3 + 2])}" fill-rule="evenodd" d="${d}"/>\n`;
+        });
+        const F = frameSize(p, w, h),
+          sw = w - 2 * F,
+          sh = h - 2 * F,
+          kx = sw / w,
+          ky = sh / h,
+          shape = shapeD(p.shape, F, F, sw, sh);
+        const lead = (p.lead * long) / 14000 / ((kx + ky) / 2);
+        let bars = '';
+        for (let i = 1; i <= p.bars; i++)
+          bars += `<rect x="${F}" y="${F + (sh * i) / (p.bars + 1) - long / 320}" width="${sw}" height="${long / 160}" fill="${p.leadColor}"/>`;
+        return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+${cut ? `<mask id="diry" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#fff"/><g transform="translate(${F} ${F}) scale(${kx} ${ky})" fill="#000" stroke="#000" stroke-width="1.6">${cut}</g></mask>\n` : ''}<g${cut ? ' mask="url(#diry)"' : ''}>
+<rect width="${w}" height="${h}" fill="${theme.bg}"/>
+<clipPath id="okno"><path d="${shape}"/></clipPath>
+<g clip-path="url(#okno)">
+<g transform="translate(${F} ${F}) scale(${kx} ${ky})">
+<g>
+${pieces}</g>
+<path fill="none" stroke="${p.leadColor}" stroke-width="${lead}" stroke-linecap="round" stroke-linejoin="round" d="${chains
+          .filter(c => !((c.left < 0 || gone(c.left)) && (c.right < 0 || gone(c.right))))
+          .map(c => 'M' + path(c.pts))
+          .join('')}"/>
+</g>
+</g>
+</g>
+<g clip-path="url(#okno)">
+${bars}
+</g>
+<path fill="none" stroke="${p.leadColor}" stroke-width="${long / 90}" d="${shape}"/>
+</svg>
+`;
+      }
+
+      let quality = 1920;
+      let chosenQuality;
+
+      try {
+        quality = +localStorage.getItem('vitragist.quality') || quality;
+      } catch (e) {}
+
+      chosenQuality = quality;
+
+      function setQuality(q) {
+        quality = q;
+        $('quality').value = q;
+      }
+
+      function buildPreview() {
+        const k = quality / Math.max(work.src.width, work.src.height);
+        work.base = buildCells(work.src, work.sites, Math.round(work.src.width * k), Math.round(work.src.height * k));
+        work.preview = editCells(work.base, work.ops);
+      }
+
+      function control(c, obj, onChange) {
+        if (typeof c === 'string') {
+          const d = document.createElement('div');
+          d.className = 'group';
+          d.textContent = c;
+          return d;
+        }
+        const [key, label, a, b, step] = c,
+          div = document.createElement('div');
+        div.className = 'ctl';
+        const l = document.createElement('label');
+        l.textContent = label;
+        l.htmlFor = 'c_' + key;
+        div.append(l);
+        let el;
+        if (Array.isArray(a)) {
+          el = document.createElement('select');
+          for (const [v, t] of a) el.add(new Option(t, v));
+          div.append(el);
+        } else if (a === 'color') {
+          el = document.createElement('input');
+          el.type = 'color';
+          l.append(el);
+        } else {
+          el = document.createElement('input');
+          el.type = 'range';
+          el.min = a;
+          el.max = b;
+          el.step = step;
+          const out = document.createElement('output');
+          l.append(out);
+          div.append(el);
+          el.out = out;
+        }
+        el.id = 'c_' + key;
+        el.value = obj[key];
+        if (el.out) el.out.textContent = obj[key];
+        el.onchange = () => requestAnimationFrame(settle);
+        el.oninput = () => {
+          const prev = obj[key];
+          obj[key] = el.type === 'range' ? +el.value : el.value;
+          if (el.out) el.out.textContent = el.value;
+          onChange(key, prev);
+        };
+        el.addEventListener('change', () => {
+          if (work) work.gesture = null;
+        });
+        return div;
+      }
+
+      const TABS = [
+        ['geom', 'Sklíčka'],
+        ['glass', 'Sklo'],
+        ['color', 'Barvy'],
+        ['light', 'Světlo'],
+        ['win', 'Okno'],
+        ['edit', 'Ručně'],
+      ];
+
+      // Ovládací panel
+      function buildPanel() {
+        $('tabs').innerHTML = '';
+        for (const [id, name] of TABS) {
+          const b = document.createElement('button');
+          b.textContent = name;
+          b.className = id === tab ? 'on' : '';
+          b.onclick = () => {
+            tab = id;
+            buildPanel();
+            $('tabBody').scrollTop = 0;
+          };
+          $('tabs').append(b);
+        }
+        const body = $('tabBody');
+        body.innerHTML = '';
+        hideHover();
+        $('geomActions').classList.toggle('hidden', tab !== 'geom');
+        if (tab === 'edit') return buildEditTab(body);
+        if (tab === 'geom') {
+          const rt = document.createElement('label');
+          rt.className = 'ctl row';
+          rt.innerHTML = '<input type="checkbox" id="realtime" style="flex:none"><span>Real-time změny</span>';
+          const box = rt.querySelector('input');
+          box.checked = realtime;
+          box.onchange = () => {
+            setRealtime(box.checked);
+            if (realtime) liveApply();
+          };
+          body.append(rt);
+          for (const c of GEOM) {
+            if ((c[0] === 'metric' && geom.method !== 'voronoi') || (c[0] === 'merge' && geom.method !== 'regions'))
+              continue;
+            body.append(
+              control(c, geom, (key, prev) => {
+                remember('geom', key, prev);
+                if (key === 'method') buildPanel();
+                geomChanged();
+              }),
+            );
+          }
+        } else {
+          for (const c of LOOK[tab])
+            body.append(
+              control(c, look, (key, prev) => {
+                remember('look', key, prev);
+                lookChanged();
+              }),
+            );
+          const b = document.createElement('button');
+          b.textContent = 'Vrátit výchozí hodnoty';
+          b.className = 'ctl';
+          b.onclick = () => {
+            pushHistory({ type: 'looks', prev: { ...look } });
+            Object.assign(look, defs(LOOK[tab]));
+            buildPanel();
+            lookChanged();
+          };
+          body.append(b);
+        }
+      }
+
+      function lookChanged() {
+        if (work && work.sites) {
+          work.dirty = true;
+          schedule();
+        }
+      }
+
+      function pushHistory(entry) {
+        if (!work) return;
+        work.history.push(entry);
+        if (work.history.length > 100) work.history.shift();
+        syncUndo();
+      }
+
+      function remember(target, key, prev) {
+        if (!work || work.gesture === target + key) return;
+        work.gesture = target + key;
+        pushHistory({ type: 'param', target, key, prev });
+      }
+
+      function hint(parent, text) {
+        const d = document.createElement('div');
+        d.className = 'hint';
+        d.textContent = text;
+        parent.append(d);
+      }
+
+      let realtime = false,
+        liveTimer = 0;
+
+      try {
+        realtime = localStorage.getItem('vitragist.realtime') === '1';
+      } catch (e) {}
+
+      function setRealtime(on) {
+        realtime = on;
+        clearTimeout(liveTimer);
+        try {
+          localStorage.setItem('vitragist.realtime', on ? '1' : '0');
+        } catch (e) {}
+        const b = $('realtime');
+        if (b) b.checked = on;
+      }
+
+      function dropEdits() {
+        if (work.ops.length && !confirm('Nové rozvržení sklíček zruší ruční úpravy. Pokračovat?')) return false;
+        work.dropped = work.ops;
+        work.ops = [];
+        return true;
+      }
+
+      function liveApply() {
+        clearTimeout(liveTimer);
+        if (!work) return;
+        liveTimer = setTimeout(() => {
+          if (!work || JSON.stringify(geom) === work.applied) return;
+          if (!dropEdits()) return setRealtime(false);
+          apply();
+        }, 300);
+      }
+
+      function geomChanged() {
+        markDirty();
+        if (realtime) liveApply();
+      }
+
+      function markDirty() {
+        $('apply').classList.toggle('dirty', !!(work && work.applied && JSON.stringify(geom) !== work.applied));
+      }
+
+      let raf = 0;
+      let settleTimer = 0;
+
+      // Lehčí náhled během tažení posuvníku
+      function draftOf(c) {
+        if (c.draft) return c.draft;
+        const k = Math.sqrt(1e6 / (c.w * c.h)),
+          w = Math.round(c.w * k),
+          h = Math.round(c.h * k),
+          n = w * h;
+        const lab = new Int32Array(n),
+          dist = new Float32Array(n),
+          data = new Uint8ClampedArray(n * 4),
+          from = new Uint32Array(c.data.buffer, c.data.byteOffset, c.w * c.h),
+          to = new Uint32Array(data.buffer);
+        for (let y = 0; y < h; y++) {
+          const row = ((((y + 0.5) * c.h) / h) | 0) * c.w;
+          for (let x = 0; x < w; x++) {
+            const a = row + ((((x + 0.5) * c.w) / w) | 0),
+              i = y * w + x;
+            lab[i] = c.lab[a];
+            dist[i] = (c.dist[a] * w) / c.w;
+            to[i] = from[a];
+          }
+        }
+        return (c.draft = { w, h, lab, dist, data, mean: c.mean, owner: c.owner, over: c.over, gone: c.gone });
+      }
+
+      function settle() {
+        clearTimeout(settleTimer);
+        if (!settleTimer) return;
+        settleTimer = 0;
+        if (work && work.preview) {
+          render(work.preview, look, $('out'));
+          fit();
+        }
+      }
+
+      function schedule() {
+        if (!raf)
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            if (!work || !work.preview) return;
+            const full = work.preview,
+              big = full.w * full.h > 13e5;
+            render(big ? draftOf(full) : full, look, $('out'));
+            fit();
+            if (big) {
+              clearTimeout(settleTimer);
+              settleTimer = setTimeout(settle, 220);
+            }
+          });
+      }
+
+      function fit() {
+        for (const [frame, canvas] of [
+          ['frameL', 'orig'],
+          ['frameR', 'out'],
+        ]) {
+          const f = $(frame),
+            c = $(canvas);
+          if (f.classList.contains('hidden')) continue;
+          const v = f.parentElement,
+            k = Math.min((v.clientWidth - 40) / c.width, (v.clientHeight - 40) / c.height);
+          f.style.width = c.width * k + 4 + 'px';
+          f.style.height = c.height * k + 4 + 'px';
+        }
+      }
+
+      addEventListener('resize', fit);
+      let hideOriginal = false;
+
+      function showPeek(on) {
+        const o = $('peekLayer');
+        o.classList.toggle('hidden', !on);
+        if (!on || !work || !work.sites) return;
+        const c = $('out'),
+          w = (o.width = c.width),
+          h = (o.height = c.height),
+          X = o.getContext('2d'),
+          F = frameSize(look, w, h);
+        X.fillStyle = theme.bg;
+        X.fillRect(0, 0, w, h);
+        X.clip(new Path2D(shapeD(look.shape, F, F, w - 2 * F, h - 2 * F)));
+        X.drawImage(work.src, F, F, w - 2 * F, h - 2 * F);
+      }
+
+      $('peek').onpointerdown = e => {
+        $('peek').setPointerCapture(e.pointerId);
+        showPeek(true);
+      };
+
+      for (const ev of ['onpointerup', 'onpointercancel', 'onlostpointercapture'])
+        $('peek')[ev] = () => showPeek(false);
+
+      const spaceFree = e =>
+        e.code === 'Space' &&
+        hideOriginal &&
+        !$('editor').classList.contains('hidden') &&
+        work &&
+        work.sites &&
+        !crop &&
+        !e.target.matches('select,input[type=checkbox],input[type=color]');
+
+      addEventListener('keydown', e => {
+        if (spaceFree(e)) {
+          e.preventDefault();
+          if (!e.repeat) showPeek(true);
+        }
+      });
+
+      addEventListener('keyup', e => {
+        if (spaceFree(e)) {
+          e.preventDefault();
+          showPeek(false);
+        }
+      });
+
+      addEventListener('blur', () => showPeek(false));
+
+      addEventListener('keydown', e => {
+        if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 's') return;
+        e.preventDefault();
+        if (
+          !$('editor').classList.contains('hidden') &&
+          !crop &&
+          !e.repeat &&
+          $('busy').classList.contains('hidden') &&
+          !$('save').disabled
+        )
+          $('save').click();
+      });
+
+      $('toggleOrig').onclick = () => {
+        hideOriginal = !hideOriginal;
+        refresh();
+      };
+
+      function refresh() {
+        const has = !!work,
+          done = !!(work && work.sites);
+        $('editor').classList.toggle('solo', hideOriginal && done);
+        $('toggleOrig').classList.toggle('hidden', !done);
+        $('peek').classList.toggle('hidden', !(done && hideOriginal));
+        if (!(done && hideOriginal)) showPeek(false);
+        $('toggleOrig').textContent = hideOriginal ? 'Zobrazit originál' : 'Skrýt originál';
+        $('frameL').classList.toggle('hidden', !has);
+        $('emptyL').classList.toggle('hidden', has);
+        $('frameR').classList.toggle('hidden', !done);
+        $('emptyR').classList.toggle('hidden', done);
+        $('emptyR').textContent = has ? 'Nastavte sklíčka a stiskněte APLIKOVAT.' : 'Tady bude vaše dílo';
+        $('emptyR').classList.toggle('pick', !has);
+        $('frameL').classList.toggle('lit', has && !done);
+        $('frameR').classList.toggle('lit', done);
+        $('apply').disabled = $('randomize').disabled = !has;
+        $('save').disabled = $('download').disabled = !done;
+        markDirty();
+        fit();
+      }
+
+      const MESSAGES = [
+        'Vitrážista se ujímá zakázky...',
+        'Sklenáři řezají sklo...',
+        'Pacholci staví pro vitrážistu lešení...',
+        'Farář se modlí, aby to vyšlo...',
+        'Město dělá sbírku na vitráž...',
+      ];
+
+      function shuffleMessages() {
+        const m = [...MESSAGES];
+        for (const el of $('busy').children) el.textContent = m.splice((Math.random() * m.length) | 0, 1)[0];
+      }
+
+      const busy = fn =>
+        new Promise((res, rej) => {
+          shuffleMessages();
+          $('busy').classList.remove('hidden');
+          setTimeout(() => {
+            try {
+              res(fn());
+            } catch (e) {
+              console.error(e);
+              toast('Zpracování selhalo. Zkuste menší rozlišení nebo méně sklíček.');
+              rej(e);
+            } finally {
+              $('busy').classList.add('hidden');
+            }
+          }, 40);
+        });
+
+      // APLIKOVAT
+      function apply(dirty = true, record = true) {
+        if (!work) return Promise.resolve();
+        const w0 = work,
+          job = () => {
+            if (work !== w0) return;
+            work.sites = buildSites(work.src, geom, work.seed);
+            buildPreview();
+            const next = JSON.stringify(geom);
+            if (record && work.applied && (next !== work.applied || work.seed !== work.appliedSeed)) {
+              work.history = work.history.filter(
+                e => e.type !== 'geom' && !(e.type === 'param' && e.target === 'geom'),
+              );
+              pushHistory({
+                type: 'apply',
+                applied: work.applied,
+                seed: work.appliedSeed,
+                ops: work.dropped || work.ops.slice(),
+              });
+            }
+            work.applied = next;
+            work.appliedSeed = work.seed;
+            work.dropped = null;
+            work.gesture = null;
+            work.dirty = dirty;
+            render(work.preview, look, $('out'));
+            refresh();
+            syncUndo();
+          };
+        return busy(job);
+      }
+
+      function setSource(src, id) {
+        if (!id) {
+          tab = 'geom';
+          setQuality(chosenQuality);
+        } else setQuality(1200);
+        work = { id: id || Date.now(), src, seed: (Math.random() * 1e9) | 0, ops: [], history: [] };
+        let unsaved = false;
+        Object.defineProperty(work, 'dirty', {
+          get: () => unsaved,
+          set: v => {
+            unsaved = v;
+            const d = $('dot'),
+              text = v ? 'Neuloženo' : 'Uloženo';
+            d.classList.toggle('saved', !v);
+            d.title = text;
+            d.setAttribute('aria-label', text);
+          },
+        });
+        work.dirty = !id;
+        const o = $('orig'),
+          s = scaled(src, Math.min(2560, Math.max(src.width, src.height)));
+        o.width = s.width;
+        o.height = s.height;
+        o.getContext('2d').drawImage(s, 0, 0);
+        refresh();
+        buildPanel();
+      }
+
+      let crop = null;
+
+      async function loadFile(file) {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) return toast('Vyberte prosím obrázek (JPG, PNG, WEBP…).');
+        try {
+          const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          const k = Math.min(1, 3840 / Math.max(bmp.width, bmp.height));
+          const c = cv(Math.round(bmp.width * k), Math.round(bmp.height * k));
+          const x = c.getContext('2d');
+          x.fillStyle = '#fff';
+          x.fillRect(0, 0, c.width, c.height);
+          x.drawImage(bmp, 0, 0, c.width, c.height);
+          openCrop(c);
+        } catch (e) {
+          console.error(e);
+          toast('Tento obrázek se nepodařilo otevřít. Zkuste JPG nebo PNG.');
+        }
+      }
+
+      // Ořez fotky
+      function openCrop(img) {
+        $('cropModal').classList.remove('hidden');
+        const k = Math.min((innerWidth - 60) / img.width, (innerHeight - 170) / img.height);
+        const c = $('cropCanvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        crop = { img, k, r: { x: 0, y: 0, w: c.width, h: c.height } };
+        setAspect();
+      }
+
+      function setAspect() {
+        const c = $('cropCanvas'),
+          a = +$('aspect').value;
+        let w = c.width,
+          h = c.height;
+        if (a) {
+          if (w / h > a) w = h * a;
+          else h = w / a;
+        }
+        crop.r = { x: (c.width - w) / 2, y: (c.height - h) / 2, w, h };
+        drawCrop();
+      }
+
+      function drawCrop() {
+        const c = $('cropCanvas'),
+          x = c.getContext('2d'),
+          r = crop.r;
+        x.drawImage(crop.img, 0, 0, c.width, c.height);
+        x.fillStyle = '#000a';
+        x.fillRect(0, 0, c.width, r.y);
+        x.fillRect(0, r.y + r.h, c.width, c.height);
+        x.fillRect(0, r.y, r.x, r.h);
+        x.fillRect(r.x + r.w, r.y, c.width, r.h);
+        const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        x.strokeStyle = acc;
+        x.lineWidth = 2;
+        x.strokeRect(r.x, r.y, r.w, r.h);
+        x.fillStyle = acc;
+        for (const px of [r.x, r.x + r.w / 2, r.x + r.w])
+          for (const py of [r.y, r.y + r.h / 2, r.y + r.h])
+            if (px !== r.x + r.w / 2 || py !== r.y + r.h / 2) x.fillRect(px - 6, py - 6, 12, 12);
+      }
+
+      (() => {
+        const c = $('cropCanvas');
+        let drag = null;
+        const pos = e => {
+          const b = c.getBoundingClientRect();
+          return [
+            clamp(((e.clientX - b.left) * c.width) / b.width, 0, c.width),
+            clamp(((e.clientY - b.top) * c.height) / b.height, 0, c.height),
+          ];
+        };
+        c.onpointerdown = e => {
+          const [x, y] = pos(e),
+            r = crop.r,
+            T = 18;
+          const hx = Math.abs(x - r.x) < T ? -1 : Math.abs(x - r.x - r.w) < T ? 1 : 0,
+            hy = Math.abs(y - r.y) < T ? -1 : Math.abs(y - r.y - r.h) < T ? 1 : 0;
+          const inX = x > r.x - T && x < r.x + r.w + T,
+            inY = y > r.y - T && y < r.y + r.h + T,
+            inside = x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
+          const full = r.w > c.width - 2 && r.h > c.height - 2;
+          if ((hx || hy) && inX && inY) drag = { type: 'size', hx, hy, r: { ...r } };
+          else if (inside && !full) drag = { type: 'move', x, y, r: { ...r } };
+          else drag = { type: 'new', x, y };
+          c.setPointerCapture(e.pointerId);
+        };
+        c.onpointermove = e => {
+          if (!drag) return;
+          const [x, y] = pos(e),
+            a = +$('aspect').value,
+            o = drag.r;
+          if (drag.type === 'move') {
+            crop.r = {
+              ...o,
+              x: clamp(o.x + x - drag.x, 0, c.width - o.w),
+              y: clamp(o.y + y - drag.y, 0, c.height - o.h),
+            };
+            return drawCrop();
+          }
+          let ax, ay, dx, dy;
+          if (drag.type === 'new') {
+            ax = drag.x;
+            ay = drag.y;
+            dx = x < ax ? -1 : 1;
+            dy = y < ay ? -1 : 1;
+          } else {
+            dx = drag.hx || 1;
+            dy = drag.hy || 1;
+            ax = dx > 0 ? o.x : o.x + o.w;
+            ay = dy > 0 ? o.y : o.y + o.h;
+          }
+          let w = drag.type === 'size' && !drag.hx ? o.w : Math.max(0, (x - ax) * dx),
+            h = drag.type === 'size' && !drag.hy ? o.h : Math.max(0, (y - ay) * dy);
+          const maxW = dx > 0 ? c.width - ax : ax,
+            maxH = dy > 0 ? c.height - ay : ay;
+          if (a) {
+            if (drag.type === 'size' && !drag.hx) w = h * a;
+            else h = w / a;
+            const k = Math.min(1, maxW / w || 1, maxH / h || 1);
+            w *= k;
+            h *= k;
+          }
+          w = clamp(w, 30, Math.max(30, maxW));
+          h = clamp(h, 30, Math.max(30, maxH));
+          crop.r = {
+            x: clamp(dx > 0 ? ax : ax - w, 0, c.width - w),
+            y: clamp(dy > 0 ? ay : ay - h, 0, c.height - h),
+            w,
+            h,
+          };
+          drawCrop();
+        };
+        c.onpointerup = c.onpointercancel = () => (drag = null);
+      })();
+
+      $('aspect').onchange = setAspect;
+
+      $('rotate').onclick = () => {
+        const i = crop.img,
+          c = cv(i.height, i.width),
+          x = c.getContext('2d');
+        x.translate(c.width, 0);
+        x.rotate(Math.PI / 2);
+        x.drawImage(i, 0, 0);
+        openCrop(c);
+      };
+
+      function finishCrop(all) {
+        const { img, k, r } = crop;
+        const s = all
+          ? { x: 0, y: 0, w: img.width, h: img.height }
+          : { x: r.x / k, y: r.y / k, w: r.w / k, h: r.h / k };
+        const c = cv(Math.max(8, Math.round(s.w)), Math.max(8, Math.round(s.h)));
+        c.getContext('2d').drawImage(img, s.x, s.y, s.w, s.h, 0, 0, c.width, c.height);
+        $('cropModal').classList.add('hidden');
+        crop = null;
+        setSource(c);
+      }
+
+      $('cropOk').onclick = () => finishCrop(false);
+      $('cropAll').onclick = () => finishCrop(true);
+
+      $('cropCancel').onclick = () => {
+        $('cropModal').classList.add('hidden');
+        crop = null;
+      };
+
+      const memory = new Map();
+
+      const dbP = new Promise(res => {
+        try {
+          const q = indexedDB.open('vitragist', 1);
+          q.onupgradeneeded = () => q.result.createObjectStore('works', { keyPath: 'id' });
+          q.onsuccess = () => res(q.result);
+          q.onerror = () => res(null);
+        } catch (e) {
+          res(null);
+        }
+      });
+
+      async function store(mode, fn) {
+        const db = await dbP;
+        if (!db) return null;
+        return new Promise((res, rej) => {
+          const t = db.transaction('works', mode),
+            r = fn(t.objectStore('works'));
+          t.oncomplete = () => res(r && r.result);
+          t.onerror = t.onabort = () => rej(t.error);
+        });
+      }
+
+      async function allWorks() {
+        const db = await dbP;
+        const a = db ? await store('readonly', s => s.getAll()) : [...memory.values()];
+        return a.sort((a, b) => b.updated - a.updated);
+      }
+
+      async function removeWork(id) {
+        memory.delete(id);
+        await store('readwrite', s => s.delete(id));
+      }
+
+      const toBlob = (c, type, q) =>
+        new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error('toBlob'))), type, q));
+
+      function thumbnail() {
+        const c = scaled($('out'), 420),
+          x = c.getContext('2d');
+        x.globalCompositeOperation = 'destination-over';
+        x.fillStyle = theme.bg;
+        x.fillRect(0, 0, c.width, c.height);
+        return c.toDataURL('image/jpeg', 0.85);
+      }
+
+      // Historie posledních děl
+      async function saveHistory() {
+        const w = work,
+          rec = {
+            id: w.id,
+            updated: Date.now(),
+            thumb: thumbnail(),
+            seed: w.seed,
+            geom: JSON.parse(w.applied),
+            look: { ...look },
+            ops: w.ops.slice(),
+          };
+        rec.src = await toBlob(w.src, 'image/png');
+        if (await dbP) await store('readwrite', s => s.put(rec));
+        else {
+          memory.set(rec.id, rec);
+          toast('Prohlížeč neumožňuje trvalé ukládání. Historie vydrží jen do zavření stránky.');
+        }
+        for (const old of (await allWorks()).slice(5)) await removeWork(old.id);
+        if (!$('home').classList.contains('hidden')) showHome();
+      }
+
+      async function showHome() {
+        $('editor').classList.add('hidden');
+        $('home').classList.remove('hidden');
+        const g = $('gallery');
+        g.innerHTML = '';
+        let works = [];
+        try {
+          works = await allWorks();
+        } catch (e) {
+          console.error(e);
+          toast('Historii se nepodařilo načíst.');
+        }
+        g.innerHTML = '';
+        if (!works.length) return hint(g, 'Zatím tu nic není. Uložená díla (posledních pět) se objeví tady.');
+        for (const w of works) {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.tabIndex = 0;
+          card.innerHTML = '<img alt="Uložená vitráž"><div><small></small><button>Smazat</button></div>';
+          card.querySelector('img').src = w.thumb;
+          const when = card.querySelector('small');
+          when.dataset.time = w.updated;
+          when.textContent = dateText(w.updated);
+          card.querySelector('button').onclick = async e => {
+            e.stopPropagation();
+            if (confirm('Opravdu smazat toto dílo?')) {
+              await removeWork(w.id);
+              showHome();
+            }
+          };
+          card.onclick = () => openWork(w);
+          card.onkeydown = e => {
+            if (e.key === 'Enter' && e.target === card) openWork(w);
+          };
+          g.append(card);
+        }
+      }
+
+      function showEditor() {
+        $('home').classList.add('hidden');
+        $('editor').classList.remove('hidden');
+        refresh();
+        buildPanel();
+      }
+
+      async function openWork(w) {
+        try {
+          const bmp = await createImageBitmap(w.src),
+            c = cv(bmp.width, bmp.height);
+          c.getContext('2d').drawImage(bmp, 0, 0);
+          geom = { ...geomDefaults, ...w.geom };
+          look = { ...lookDefaults, ...w.look };
+          tab = 'geom';
+          work = null;
+          showEditor();
+          setSource(c, w.id);
+          work.seed = w.seed;
+          work.ops = w.ops || [];
+          await apply(false);
+        } catch (e) {
+          console.error(e);
+          toast('Dílo se nepodařilo otevřít.');
+        }
+      }
+
+      const mayLeave = () => !work || !work.dirty || confirm('Dílo není uložené. Opravdu ho zahodit?');
+
+      function newWork(method) {
+        work = null;
+        geom = { ...geomDefaults, method };
+        look = { ...lookDefaults };
+        tab = 'geom';
+        showEditor();
+      }
+
+      $('newWork').onclick = () => newWork(geomDefaults.method);
+
+      $('back').onclick = () => {
+        if (mayLeave()) {
+          work = null;
+          showHome();
+        }
+      };
+
+      $('upload').onclick = () => {
+        if (mayLeave()) $('file').click();
+      };
+
+      for (const id of ['emptyL', 'emptyR']) {
+        const open = () => {
+          if ($(id).classList.contains('pick')) $('upload').click();
+        };
+        $(id).onclick = open;
+        $(id).onkeydown = e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        };
+      }
+
+      $('file').onchange = e => {
+        loadFile(e.target.files[0]);
+        e.target.value = '';
+      };
+
+      for (const ev of ['dragover', 'drop', 'dragleave'])
+        addEventListener(ev, e => {
+          e.preventDefault();
+          const open = !$('editor').classList.contains('hidden');
+          $('stageL').classList.toggle('drag', open && ev === 'dragover');
+          if (ev === 'drop' && open && !crop && mayLeave()) loadFile(e.dataTransfer.files[0]);
+        });
+
+      addEventListener('beforeunload', e => {
+        if (work && work.dirty) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      $('randomize').onclick = () => {
+        if (!dropEdits()) return;
+        clearTimeout(liveTimer);
+        for (const c of GEOM.filter(Array.isArray)) {
+          const [key, , a, b, step] = c;
+          geom[key] = Array.isArray(a)
+            ? a[(Math.random() * a.length) | 0][0]
+            : a + step * Math.floor(Math.random() * ((b - a) / step + 1));
+        }
+        work.seed = (Math.random() * 1e9) | 0;
+        buildPanel();
+        apply();
+      };
+
+      setQuality(quality);
+      if (!$('quality').value) setQuality((chosenQuality = 1920));
+
+      $('quality').onchange = () => {
+        quality = chosenQuality = +$('quality').value;
+        try {
+          localStorage.setItem('vitragist.quality', quality);
+        } catch (e) {}
+        if (!work || !work.preview) return;
+        const w0 = work;
+        busy(() => {
+          if (work !== w0) return;
+          flushPaint();
+          buildPreview();
+          hideHover();
+          render(work.preview, look, $('out'));
+          fit();
+        });
+      };
+
+      $('apply').onclick = () => {
+        if (dropEdits()) apply();
+      };
+
+      $('format').onchange = () => $('resRow').classList.toggle('hidden', $('format').value === 'svg');
+
+      $('save').onclick = async () => {
+        flushPaint();
+        const w = work;
+        try {
+          await saveHistory();
+          if (work === w) work.dirty = false;
+          toast('Uloženo do Mých děl.');
+        } catch (e) {
+          console.error(e);
+          toast('Uložení se nepovedlo.');
+        }
+      };
+
+      $('download').onclick = async () => {
+        flushPaint();
+        const long = +$('res').value,
+          format = $('format').value;
+        try {
+          const blob = await busy(() => {
+            if (format === 'svg') return new Blob([toSVG(work.preview, look)], { type: 'image/svg+xml' });
+            const k = long / Math.max(work.src.width, work.src.height),
+              c = cv(1, 1);
+            render(
+              editCells(
+                buildCells(work.src, work.sites, Math.round(work.src.width * k), Math.round(work.src.height * k)),
+                work.ops,
+              ),
+              look,
+              c,
+            );
+            return toBlob(c, 'image/png');
+          });
+          const a = document.createElement('a'),
+            url = URL.createObjectURL(await blob);
+          a.href = url;
+          a.download = `vitraz-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-')}.${format}`;
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          const w = work;
+          await saveHistory();
+          if (work === w) work.dirty = false;
+          toast(`Uloženo do historie a staženo jako ${format.toUpperCase()}.`);
+        } catch (e) {
+          console.error(e);
+          toast('Stažení se nepovedlo. Zkuste menší rozlišení.');
+        }
+      };
+
+      let tool = 'color',
+        paintColor = '#c0202b',
+        stroke = null,
+        scope = 'one',
+        tolerance = 30;
+
+      const TOOLS = [
+        ['color', 'Přebarvit', 'Klikněte na sklíčko, nebo tažením obarvěte víc najednou.'],
+        ['split', 'Rozdělit', 'Kliknutím sklíčko rozříznete napříč v místě kliknutí.'],
+        ['merge', 'Sloučit', 'Táhněte z jednoho sklíčka přes sousední. Převezmou barvu prvního.'],
+        ['reset', 'Původní barva', 'Klikněte nebo táhněte přes obarvená sklíčka.'],
+        [
+          'remove',
+          'Odstranit',
+          'Klikněte nebo táhněte: sklíčko zmizí a zůstane průhledné (v náhledu šachovnice). Kliknutím na díru ho vrátíte.',
+        ],
+      ];
+
+      function buildEditTab(body) {
+        if (!work || !work.preview)
+          return hint(body, 'Nejdřív nahrajte fotku a v záložce Sklíčka stiskněte APLIKOVAT.');
+        for (const [id, name] of TOOLS) {
+          const b = document.createElement('button');
+          b.textContent = name;
+          b.className = 'ctl';
+          b.style.width = '100%';
+          if (id === tool) ((b.style.borderColor = 'var(--accent)'), (b.style.borderWidth = '2px'));
+          b.onclick = () => {
+            tool = id;
+            buildPanel();
+          };
+          body.append(b);
+        }
+        hint(body, TOOLS.find(t => t[0] === tool)[2]);
+        if (tool === 'color')
+          body.append(
+            control(['paint_', 'Barva štětce', 'color'], { paint_: paintColor }, () => {
+              paintColor = $('c_paint_').value;
+            }),
+          );
+        if (tool === 'remove') {
+          body.append(
+            control(
+              [
+                'scope',
+                'Co odstranit',
+                [
+                  ['one', 'Jedno sklíčko'],
+                  ['area', 'Souvislou plochu podobné barvy'],
+                ],
+              ],
+              { scope },
+              () => {
+                scope = $('c_scope').value;
+                buildPanel();
+              },
+            ),
+          );
+          if (scope === 'area')
+            body.append(
+              control(['tol', 'Tolerance barvy', 5, 100, 1], { tol: tolerance }, () => {
+                tolerance = +$('c_tol').value;
+              }),
+            );
+        }
+        const row = document.createElement('div');
+        row.className = 'row ctl';
+        const undo = document.createElement('button');
+        undo.textContent = 'Zpět';
+        undo.id = 'undo';
+        undo.onclick = undoEdit;
+        const all = document.createElement('button');
+        all.textContent = 'Zrušit vše';
+        all.id = 'clearOps';
+        all.onclick = () => {
+          if (confirm('Zrušit všechny ruční úpravy?')) {
+            pushHistory({ type: 'clear', ops: work.ops });
+            work.ops = [];
+            edited();
+          }
+        };
+        undo.disabled = !work.history.length;
+        all.disabled = !work.ops.length;
+        row.append(undo, all);
+        body.append(row);
+      }
+
+      const pending = new Set();
+
+      let paintRaf = 0,
+        box = null;
+
+      function flushPaint() {
+        settle();
+        cancelAnimationFrame(paintRaf);
+        paintRaf = 0;
+        if (work && work.preview) {
+          if (box) repaintBox(work.preview, look, box, $('out'));
+          if (pending.size) recolor(work.preview, look, pending, $('out'));
+        }
+        box = null;
+        pending.clear();
+      }
+
+      function changed(ids, geometry) {
+        work.dirty = true;
+        hideHover();
+        if (geometry) {
+          const b = setMeans(work.preview, ids);
+          if (!box) box = b;
+          else {
+            grow(box, b[0], b[1]);
+            grow(box, b[2], b[3]);
+          }
+        } else for (const s of ids) pending.add(s);
+        if (!paintRaf) paintRaf = requestAnimationFrame(flushPaint);
+      }
+
+      function extend(op, pts) {
+        const c = work.preview,
+          ids = applyOp(c, op, pts, c.history[c.history.length - 1]);
+        if (ids) changed(ids, reshapes(op));
+      }
+
+      function startOp(op) {
+        work.ops.push(op);
+        work.preview.history.push(newRecord(work.preview));
+        extend(op, op.pts);
+        work.gesture = null;
+        pushHistory({ type: 'op' });
+      }
+
+      function syncUndo() {
+        if ($('undo')) $('undo').disabled = !work || !work.history.length;
+        if ($('clearOps')) $('clearOps').disabled = !work || !work.ops.length;
+      }
+
+      async function undoEdit() {
+        if (!work || !work.history.length) return;
+        flushPaint();
+        const e = work.history.pop();
+        work.gesture = null;
+        if (e.type === 'op') {
+          const op = work.ops.pop();
+          changed(undoOp(work.preview, work.preview.history.pop()), reshapes(op));
+          flushPaint();
+        } else if (e.type === 'clear') {
+          work.ops = e.ops;
+          edited();
+        } else if (e.type === 'apply') {
+          clearTimeout(liveTimer);
+          geom = JSON.parse(e.applied);
+          work.seed = e.seed;
+          work.ops = e.ops;
+          buildPanel();
+          await apply(true, false);
+        } else {
+          if (e.type === 'looks') look = e.prev;
+          else (e.target === 'geom' ? geom : look)[e.key] = e.prev;
+          buildPanel();
+          if (e.target === 'geom') geomChanged();
+          else lookChanged();
+        }
+        syncUndo();
+      }
+
+      addEventListener('keydown', e => {
+        if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'z') return;
+        if ($('editor').classList.contains('hidden') || crop || stroke || !$('busy').classList.contains('hidden'))
+          return;
+        e.preventDefault();
+        undoEdit();
+      });
+
+      function edited() {
+        work.preview = editCells(work.base, work.ops);
+        work.dirty = true;
+        hideHover();
+        render(work.preview, look, $('out'));
+        syncUndo();
+      }
+
+      function glassPoint(e) {
+        const c = $('out'),
+          b = c.getBoundingClientRect(),
+          F = frameSize(look, c.width, c.height);
+        const u = (((e.clientX - b.left) * c.width) / b.width - F) / (c.width - 2 * F),
+          v = (((e.clientY - b.top) * c.height) / b.height - F) / (c.height - 2 * F);
+        return u >= 0 && u < 1 && v >= 0 && v < 1 ? [u, v] : null;
+      }
+
+      let hovered = -1;
+
+      function hideHover() {
+        hovered = -1;
+        const o = $('hover');
+        o.getContext('2d').clearRect(0, 0, o.width, o.height);
+      }
+
+      function showHover(pt) {
+        const { w, h, lab } = work.preview,
+          s = pt ? lab[((pt[1] * h) | 0) * w + ((pt[0] * w) | 0)] : -1;
+        if (s === hovered) return;
+        hideHover();
+        hovered = s;
+        if (s < 0) return;
+        const { start, list } = pieceIndex(work.preview),
+          box = [w, h, -1, -1];
+        for (let t = start[s]; t < start[s + 1]; t++) grow(box, list[t] % w, (list[t] / w) | 0);
+        if (box[2] < 0) return;
+        const bw = box[2] - box[0] + 1,
+          bh = box[3] - box[1] + 1,
+          m = cv(bw, bh),
+          img = new ImageData(bw, bh),
+          d = img.data;
+        for (let t = start[s]; t < start[s + 1]; t++) {
+          const i = (((list[t] / w) | 0) - box[1]) * bw + (list[t] % w) - box[0];
+          d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = 255;
+          d[i * 4 + 3] = 90;
+        }
+        m.getContext('2d').putImageData(img, 0, 0);
+        const o = $('hover'),
+          c = $('out'),
+          F = frameSize(look, c.width, c.height),
+          kx = (w - 2 * F) / w,
+          ky = (h - 2 * F) / h;
+        o.width = c.width;
+        o.height = c.height;
+        o.getContext('2d').drawImage(m, F + box[0] * kx, F + box[1] * ky, bw * kx, bh * ky);
+      }
+
+      // Výběr souvislé plochy
+      function areaPoints(c, pt, on) {
+        const { w, h, lab, dist, mean, gone } = c,
+          k = c.owner.length,
+          near = Array.from({ length: k }, () => new Set()),
+          best = new Int32Array(k).fill(-1);
+        for (let i = 0; i < w * h; i++) {
+          const a = lab[i];
+          if (best[a] < 0 || dist[i] > dist[best[a]]) best[a] = i;
+          for (const j of [i % w < w - 1 ? i + 1 : -1, i + w < w * h ? i + w : -1])
+            if (j >= 0 && lab[j] !== a) {
+              near[a].add(lab[j]);
+              near[lab[j]].add(a);
+            }
+        }
+        const seed = pieceAt(c, pt),
+          seen = new Set([seed]),
+          queue = [seed],
+          limit = tolerance * 1.2;
+        const alike = s =>
+          Math.sqrt(
+            (2 * (mean[s * 3] - mean[seed * 3]) ** 2 +
+              4 * (mean[s * 3 + 1] - mean[seed * 3 + 1]) ** 2 +
+              3 * (mean[s * 3 + 2] - mean[seed * 3 + 2]) ** 2) /
+              9,
+          ) <= limit;
+        for (let q = 0; q < queue.length; q++)
+          for (const s of near[queue[q]])
+            if (!seen.has(s) && (on ? !gone[s] && alike(s) : gone[s])) {
+              seen.add(s);
+              queue.push(s);
+            }
+        return queue.map(s => [((best[s] % w) + 0.5) / w, (((best[s] / w) | 0) + 0.5) / h]);
+      }
+
+      (() => {
+        const c = $('out'),
+          active = () => tab === 'edit' && work && work.preview;
+        c.onpointerdown = e => {
+          if (!active() || e.button) return;
+          const pt = glassPoint(e);
+          if (!pt) return;
+          if (tool === 'split') {
+            startOp({ t: 'split', pts: [pt] });
+            return flushPaint();
+          }
+          if (tool === 'remove') {
+            const on = !work.preview.gone[pieceAt(work.preview, pt)];
+            if (scope === 'area') {
+              startOp({ t: 'remove', on, pts: areaPoints(work.preview, pt, on) });
+              return flushPaint();
+            }
+            stroke = { t: 'remove', on, pts: [pt] };
+          } else
+            stroke = {
+              t: tool === 'merge' ? 'merge' : 'color',
+              pts: [pt],
+              color: tool === 'color' ? paintColor : null,
+            };
+          c.setPointerCapture(e.pointerId);
+          startOp(stroke);
+        };
+        c.onpointermove = e => {
+          if (!active()) return;
+          const pt = glassPoint(e);
+          if (!stroke) {
+            c.style.cursor = 'pointer';
+            return showHover(pt);
+          }
+          if (!pt) return;
+          const last = stroke.pts[stroke.pts.length - 1],
+            steps = Math.ceil(Math.hypot(pt[0] - last[0], pt[1] - last[1]) * 200);
+          if (!steps) return;
+          const added = [];
+          for (let i = 1; i <= steps; i++)
+            added.push([last[0] + ((pt[0] - last[0]) * i) / steps, last[1] + ((pt[1] - last[1]) * i) / steps]);
+          stroke.pts.push(...added);
+          extend(stroke, added);
+        };
+        c.onpointerup = c.onpointercancel = () => {
+          if (!stroke) return;
+          stroke = null;
+          flushPaint();
+        };
+        c.onpointerleave = () => {
+          if (!stroke) hideHover();
+          c.style.cursor = '';
+        };
+      })();
+
+      addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches('select,input[type=color]')) return;
+        const onControl = e.target.matches('button,a,summary,.card,[role=button]');
+        if (crop) {
+          if (e.key === 'Enter' && !onControl) {
+            e.preventDefault();
+            $('cropOk').click();
+          }
+          return;
+        }
+        if ($('editor').classList.contains('hidden') || !work || stroke || !$('busy').classList.contains('hidden'))
+          return;
+        if (e.key === 'Enter' && !onControl && !$('apply').disabled) {
+          e.preventDefault();
+          $('apply').click();
+        } else if (e.key.toLowerCase() === 'o' && !$('toggleOrig').classList.contains('hidden'))
+          $('toggleOrig').click();
+      });
+
+      const theme = { bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() };
+
+      const logo = $('logo');
+
+      logo.onerror = () => {
+        if (logo.src.endsWith('.png')) logo.src = 'logo.jpg';
+        else logo.classList.add('hidden');
+      };
+
+      logo.src = 'logo.png';
+      showHome();
+    </script>
+  </body>
+</html>
