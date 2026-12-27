@@ -17,6 +17,13 @@ Built with plain ```HTML```, ```CSS``` and ```JavaScript```, keeping it simple s
 ## Editor
 Using the real-time capabilites of the editor you can comfortably edit your images in real time. The only thing that's gonna take a bit longer are the used compute heavy image processing algorithms.
 
+### Quick guide
+1. Click **New artwork** and upload a photo.
+2. Crop it to the area you want.
+3. Pick a technique and press **APPLY**.
+4. Fine-tune glass, colours, light and window shape.
+5. Download the result as ```PNG``` or ```SVG```.
+
 <img src="img/editor.png" alt="editor" width="1080">
 
 ### Main features
@@ -32,13 +39,6 @@ Using the real-time capabilites of the editor you can comfortably edit your imag
 - Export to ```PNG``` (up to 6000 px) or vector ```SVG```
 
 And many more, including several quality of life features, the produced stained glass image preview features or complete randomization!
-
-### Quick guide
-1. Click **New artwork** and upload a photo.
-2. Crop it to the area you want.
-3. Pick a technique and press **APPLY**.
-4. Fine-tune glass, colours, light and window shape.
-5. Download the result as ```PNG``` or ```SVG```.
 
 ## Target audience
 Anyone, really.
